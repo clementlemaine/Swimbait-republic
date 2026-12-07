@@ -4,6 +4,12 @@
   var KEY = "sr-cart-v1";
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+
+  // textes dans la langue de la page (fournis par shop.py)
+  var UI = { added: "Añadido", see_cart: "Ver carrito", remove: "Eliminar", less: "Menos", more: "Más" };
+  try { var u = JSON.parse(document.body.getAttribute("data-ui")); if (u) UI = u; } catch (e) {}
+  var CART_URL = document.body.getAttribute("data-cart-url") || "carrito.html";
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return null; } }
   var memory = load() || [];
@@ -46,22 +52,21 @@
       if (line) line.qty = Math.min(99, line.qty + qty);
       else c.push({ sku: sku, id: info.id, name: info.name, color: color, img: img, price: info.price, qty: qty });
       save(c); badge();
-      toast("<span>Añadido: " + qty + " × " + info.name + (color ? " " + color : "") + "</span><a href=\"carrito.html\">Ver carrito</a>");
+      toast("<span>" + esc(UI.added) + ": " + qty + " × " + esc(info.name + (color ? " " + color : "")) + "</span><a href=\"" + CART_URL + "\">" + esc(UI.see_cart) + "</a>");
     });
   }
 
   // ---------------------------------------------------------------- panier
   var list = $("[data-cart-list]");
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   function renderCart() {
     var c = cart();
     list.innerHTML = c.map(function (l, i) {
       return '<div class="line"><img src="' + esc(l.img) + '" alt="">' +
         '<div><div class="line-name">' + esc(l.name) + '</div>' + (l.color ? '<div class="line-color">' + esc(l.color) + "</div>" : "") +
         '<div class="line-price">' + money(l.price == null ? null : l.price * l.qty) + "</div></div>" +
-        '<div class="line-side"><div class="qty"><button type="button" data-i="' + i + '" data-d="-1" aria-label="Menos">−</button><output>' + l.qty +
-        '</output><button type="button" data-i="' + i + '" data-d="1" aria-label="Más">+</button></div>' +
-        '<button type="button" class="line-del" data-del="' + i + '">Eliminar</button></div></div>';
+        '<div class="line-side"><div class="qty"><button type="button" data-i="' + i + '" data-d="-1" aria-label="' + esc(UI.less) + '">−</button><output>' + l.qty +
+        '</output><button type="button" data-i="' + i + '" data-d="1" aria-label="' + esc(UI.more) + '">+</button></div>' +
+        '<button type="button" class="line-del" data-del="' + i + '">' + esc(UI.remove) + '</button></div></div>';
     }).join("");
     var empty = c.length === 0, known = c.every(function (l) { return l.price != null; });
     $("[data-cart-empty]").hidden = !empty;
@@ -92,6 +97,22 @@
     setTimeout(function () { splash.classList.add("out"); }, 900);
     try { sessionStorage.setItem("sr-splash", "1"); } catch (e) {}
   }
+
+  // thème foncé (olive, par défaut) / clair (beige), mémorisé dans ce navigateur
+  var root = document.documentElement;
+  function markTheme() {
+    var cur = root.getAttribute("data-theme") || "dark";
+    $$("[data-theme-set]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === cur)); });
+  }
+  $$("[data-theme-set]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var m = b.getAttribute("data-theme-set");
+      root.setAttribute("data-theme", m);
+      try { localStorage.setItem("sr-theme", m); } catch (e) {}
+      markTheme();
+    });
+  });
+  markTheme();
 
   badge();
   // le panier se met à jour si on revient sur la page avec le bouton retour

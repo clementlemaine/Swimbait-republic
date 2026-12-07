@@ -11,6 +11,9 @@ Objectif de la refonte : donner une vraie personnalité (registre « République
 
 Retour du client (Instagram) : il veut une **webshop pour mobile, « mega simple », 50-100 SKU max**, « muy diferente », « mucho más simple, menos interactivo ». La version ordinateur, ils l'ont déjà. Budget pas encore donné (« aún no sé cómo de posible es que lleguemos a un acuerdo »).
 - Racine du site = la boutique, générée par `shop.py` (espagnol seul, sans animation) : `index.html` (écran d'ouverture olive + leurs 4 rubriques dessinées), `categoria-*.html` (4), `producto-*.html` (7 produits, 79 références avec les coloris), `carrito.html` (panier gardé dans le navigateur).
+- 3 langues (ES par défaut, `-en`, `-fr`) et 2 thèmes (foncé olive par défaut / clair beige `#e6dfcd`) : sélecteurs en bas de chaque page. Dessins en version claire : `img/brand/cat-*-light.webp`.
+- Sur ordinateur, le site s'affiche dans un cadre iPhone (Dynamic Island, barre d'état, barre du bas) ; sur téléphone, plein écran.
+- Photo principale du 126 = Aurora Shad (le Bone Soldier 126 est pris un peu de dessus, on voit le dos) : `HERO` dans `shop.py`.
 - **Prix** : inconnus → « — € ». À remplir dans `PRICES` de `shop.py`. **Paiement** : maquette (« Pago a conectar ») ; pistes si suite : Shopify ou Stripe.
 - L'ancien prototype (V1 ci-dessous) est généré par `build.py` dans `v1/` → …/Swimbait-republic/v1/
 
