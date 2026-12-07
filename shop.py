@@ -91,22 +91,22 @@ def page(title, body, back=None, cls=""):
 <link rel="icon" type="image/png" href="img/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Black+Ops+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Black+Ops+One&display=swap">
 <link rel="stylesheet" href="css/shop.css?v={V}">
 </head>
 <body class="{cls}">
 <div class="app">
 <header class="top">
   {left}
-  <a class="top-logo" href="index.html" aria-label="Swimbait Republic"><img src="img/brand/logo.png" alt="Swimbait Republic" width="133" height="33"></a>
+  <a class="top-logo" href="index.html" aria-label="Swimbait Republic"><img src="img/brand/logo.png" alt="Swimbait Republic" width="121" height="30"></a>
   <a class="top-cart" href="carrito.html" aria-label="Carrito">{CART_ICON}<span class="badge" data-count hidden>0</span></a>
 </header>
 <main id="main">
 {body}
 </main>
 <footer class="foot">
-  <p class="foot-social">{" · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u, _ in B.SOCIAL[:3])}</p>
-  <p>© Swimbait Republic</p>
+  <p class="foot-social">{"".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u, _ in B.SOCIAL[:3])}</p>
+  <p class="foot-c">© Swimbait Republic</p>
 </footer>
 </div>
 <div class="toast" role="status" aria-live="polite" hidden></div>
@@ -116,28 +116,42 @@ def page(title, body, back=None, cls=""):
 """
 
 
-def card(p):
-    n = len(p["colors"])
-    sub = f"{n} colores" if n else p["kicker"]
-    return f"""<a class="card" href="producto-{p['slug']}.html">
-  <span class="card-img{' is-wide' if p['wide'] else ''}"><img src="{p['img']}" alt="" loading="lazy"></span>
-  <span class="card-name">{e(p['name'])}</span>
-  <span class="card-sub">{e(sub)}</span>
-  <span class="card-price">{price(p['slug'])}</span>
+def meta(p):
+    """Petite ligne sous le nom : longueur · poids · coloris (Glideway), sinon l'accroche."""
+    if p["cat"] == "swimbaits":
+        d = dict(p["specs"])
+        bits = [d.get("Longitud"), d.get("Peso"), f"{len(p['colors'])} colores"]
+        return " · ".join(b for b in bits if b)
+    return f"{len(p['colors'])} colores" if p["colors"] else p["kicker"]
+
+
+def item(p, big=False):
+    return f"""<a class="item{' item-big' if big else ''}" href="producto-{p['slug']}.html">
+  <span class="item-img{' is-photo' if not p['colors'] and not p['wide'] else ''}"><img src="{p['img']}" alt="" loading="lazy"></span>
+  <span class="item-row"><span class="item-name">{e(p['name'])}</span><span class="item-price">{price(p['slug'])}</span></span>
+  <span class="item-meta">{e(meta(p))}</span>
 </a>"""
 
 
 def home():
-    chips = "".join(f'<a href="#{k}">{n}</a>' for k, n in CATS)
+    tabs = "".join(f'<a href="#{k}">{n}</a>' for k, n in CATS)
     secs = ""
     for k, n in CATS:
         items = [p for p in PRODUCTS if p["cat"] == k]
-        secs += f'<section class="sec" id="{k}"><h2>{n}</h2><div class="grid">{"".join(card(p) for p in items)}</div></section>'
+        big = k == "swimbaits"
+        secs += (f'<section class="sec" id="{k}"><h2 class="sec-t">{n}</h2>'
+                 f'<div class="{"list" if big else "grid"}">{"".join(item(p, big) for p in items)}</div></section>')
     body = f"""
-<div class="banner"><img src="img/photos/glideway-sunset.webp" alt="Glideway"><p>Diseñado en el garaje, probado en todo el mundo</p></div>
-<nav class="chips" aria-label="Categorías">{chips}</nav>
-<p class="proto">Prototipo · precios a definir</p>
-{secs}"""
+<section class="intro">
+  <p class="eyebrow">Diseñado en el garaje, probado en todo el mundo</p>
+  <h1>Glideway</h1>
+  <p class="intro-sub">126 · 176 · 236</p>
+  <img src="img/products/glideway-176-hero.webp" alt="Glideway 176" width="1013" height="259">
+  <a class="intro-link" href="#swimbaits">Ver la gama</a>
+</section>
+<nav class="tabs" aria-label="Categorías">{tabs}</nav>
+{secs}
+<p class="proto">Prototipo · precios a definir</p>"""
     return page("Swimbait Republic — Tienda", body, cls="is-home")
 
 
@@ -145,36 +159,37 @@ def product(p):
     colors = ""
     if p["colors"]:
         sw = "".join(
-            f'<button type="button" class="sw{" is-on" if i == p["start"] else ""}" data-color="{e(n)}" data-img="{src}" aria-pressed="{str(i == p["start"]).lower()}">'
-            f'<img src="{src}" alt="" loading="lazy"><span>{e(n)}</span></button>'
+            f'<button type="button" class="sw{" is-on" if i == p["start"] else ""}" data-color="{e(n)}" data-img="{src}" aria-pressed="{str(i == p["start"]).lower()}" aria-label="{e(n)}">'
+            f'<img src="{src}" alt="" loading="lazy"></button>'
             for i, (c, n, src) in enumerate(p["colors"]))
         cur = p["colors"][p["start"]][1]
         colors = f"""<div class="pick">
-  <p class="pick-label">Color: <strong data-color-name>{e(cur)}</strong> <span>· {len(p['colors'])} colores</span></p>
+  <p class="pick-label"><span>Color</span> <strong data-color-name>{e(cur)}</strong> <em>{len(p['colors'])} colores</em></p>
   <div class="sws">{sw}</div>
 </div>"""
-    specs = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in p["specs"])
+    specs = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in p["specs"])
     desc = "".join(f"<p>{e(t)}</p>" for t in p["desc"])
     note = f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""
     start_img = p["colors"][p["start"]][2] if p["colors"] else p["img"]
     data = json.dumps({"id": p["slug"], "name": p["name"], "price": PRICES.get(p["slug"])})
+    photo = " is-photo" if not p["colors"] and not p["wide"] else ""
     body = f"""
 <div class="pd" data-product='{e(data)}'>
-  <div class="pd-img{' is-wide' if p['wide'] else ''}"><img src="{start_img}" alt="{e(p['name'])}" data-main></div>
+  <div class="pd-img{photo}"><img src="{start_img}" alt="{e(p['name'])}" data-main></div>
   <div class="pd-head">
-    <p class="pd-kicker">{e(p['kicker'])}</p>
+    <p class="eyebrow">{e(p['kicker'])}</p>
     <h1>{e(p['name'])}</h1>
-    <p class="pd-price">{price(p['slug'])} <small>precio a definir</small></p>
+    <p class="pd-price">{price(p['slug'])} <small>Precio a definir</small></p>
   </div>
   {colors}
-  <div class="qty-row"><span>Cantidad</span>
-    <div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output data-qty>1</output><button type="button" data-q="1" aria-label="Más">+</button></div>
-  </div>
   <div class="pd-desc">{desc}{note}</div>
-  <h2 class="pd-h">Especificaciones</h2>
-  <table class="specs"><tbody>{specs}</tbody></table>
+  <h2 class="sec-t">Especificaciones</h2>
+  <dl class="specs">{specs}</dl>
 </div>
-<div class="buybar"><button type="button" class="btn-buy" data-add>Añadir al carrito</button></div>"""
+<div class="buybar">
+  <div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output data-qty>1</output><button type="button" data-q="1" aria-label="Más">+</button></div>
+  <button type="button" class="btn" data-add>Añadir al carrito</button>
+</div>"""
     return page(f"{p['name']} — Swimbait Republic", body, back="index.html", cls="is-product")
 
 
@@ -185,20 +200,21 @@ def cart():
   <div data-cart-list></div>
   <div class="cart-empty" data-cart-empty hidden>
     <p>Tu carrito está vacío.</p>
-    <a class="btn-line" href="index.html">Ver productos</a>
+    <a class="btn btn-ghost" href="index.html">Ver productos</a>
   </div>
   <div class="cart-sum" data-cart-sum hidden>
-    <div class="sum-row"><span>Artículos</span><strong data-sum-n>0</strong></div>
+    <div class="sum-row"><span>Artículos</span><span data-sum-n>0</span></div>
+    <div class="sum-row"><span>Envío</span><span>A definir</span></div>
     <div class="sum-row sum-total"><span>Total</span><strong data-sum-total>— €</strong></div>
-    <p class="proto">Prototipo · precios y envío a definir</p>
   </div>
+  <p class="proto" data-cart-sum-note>Prototipo · precios y envío a definir</p>
 </div>
-<div class="buybar" data-cart-bar hidden><button type="button" class="btn-buy" data-checkout>Finalizar compra</button></div>
+<div class="buybar" data-cart-bar hidden><button type="button" class="btn" data-checkout>Finalizar compra</button></div>
 <div class="sheet" data-sheet hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
     <h2 id="sheet-t">Pago a conectar</h2>
     <p>Esto es un prototipo: el pago se conectará en la versión final.</p>
-    <button type="button" class="btn-buy" data-sheet-close>Entendido</button>
+    <button type="button" class="btn" data-sheet-close>Entendido</button>
   </div>
 </div>"""
     return page("Carrito — Swimbait Republic", body, back="index.html", cls="is-cart")

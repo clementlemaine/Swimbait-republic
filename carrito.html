@@ -10,14 +10,14 @@
 <link rel="icon" type="image/png" href="img/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Black+Ops+One&display=swap">
-<link rel="stylesheet" href="css/shop.css?v=20261207-2020">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Black+Ops+One&display=swap">
+<link rel="stylesheet" href="css/shop.css?v=20261207-2347">
 </head>
 <body class="is-cart">
 <div class="app">
 <header class="top">
   <a class="top-back" href="index.html" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <a class="top-logo" href="index.html" aria-label="Swimbait Republic"><img src="img/brand/logo.png" alt="Swimbait Republic" width="133" height="33"></a>
+  <a class="top-logo" href="index.html" aria-label="Swimbait Republic"><img src="img/brand/logo.png" alt="Swimbait Republic" width="121" height="30"></a>
   <a class="top-cart" href="carrito.html" aria-label="Carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg><span class="badge" data-count hidden>0</span></a>
 </header>
 <main id="main">
@@ -27,29 +27,30 @@
   <div data-cart-list></div>
   <div class="cart-empty" data-cart-empty hidden>
     <p>Tu carrito está vacío.</p>
-    <a class="btn-line" href="index.html">Ver productos</a>
+    <a class="btn btn-ghost" href="index.html">Ver productos</a>
   </div>
   <div class="cart-sum" data-cart-sum hidden>
-    <div class="sum-row"><span>Artículos</span><strong data-sum-n>0</strong></div>
+    <div class="sum-row"><span>Artículos</span><span data-sum-n>0</span></div>
+    <div class="sum-row"><span>Envío</span><span>A definir</span></div>
     <div class="sum-row sum-total"><span>Total</span><strong data-sum-total>— €</strong></div>
-    <p class="proto">Prototipo · precios y envío a definir</p>
   </div>
+  <p class="proto" data-cart-sum-note>Prototipo · precios y envío a definir</p>
 </div>
-<div class="buybar" data-cart-bar hidden><button type="button" class="btn-buy" data-checkout>Finalizar compra</button></div>
+<div class="buybar" data-cart-bar hidden><button type="button" class="btn" data-checkout>Finalizar compra</button></div>
 <div class="sheet" data-sheet hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
     <h2 id="sheet-t">Pago a conectar</h2>
     <p>Esto es un prototipo: el pago se conectará en la versión final.</p>
-    <button type="button" class="btn-buy" data-sheet-close>Entendido</button>
+    <button type="button" class="btn" data-sheet-close>Entendido</button>
   </div>
 </div>
 </main>
 <footer class="foot">
-  <p class="foot-social"><a href="https://www.instagram.com/swimbait_republic/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@swimbait_republic" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/swimbaitrepublic" target="_blank" rel="noopener">Facebook</a></p>
-  <p>© Swimbait Republic</p>
+  <p class="foot-social"><a href="https://www.instagram.com/swimbait_republic/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@swimbait_republic" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/swimbaitrepublic" target="_blank" rel="noopener">Facebook</a></p>
+  <p class="foot-c">© Swimbait Republic</p>
 </footer>
 </div>
 <div class="toast" role="status" aria-live="polite" hidden></div>
-<script src="js/shop.js?v=20261207-2020"></script>
+<script src="js/shop.js?v=20261207-2347"></script>
 </body>
 </html>

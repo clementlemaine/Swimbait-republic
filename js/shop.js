@@ -37,7 +37,7 @@
         main.src = img; main.alt = info.name + " — " + color; nameEl.textContent = color;
       });
     });
-    $$("[data-q]", pd).forEach(function (b) {
+    $$("[data-q]").forEach(function (b) {
       b.addEventListener("click", function () { qty = Math.max(1, Math.min(99, qty + Number(b.getAttribute("data-q")))); qtyEl.textContent = qty; });
     });
     $("[data-add]").addEventListener("click", function () {
