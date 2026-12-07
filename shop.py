@@ -254,23 +254,43 @@ def meta(p):
     return colours_n(len(p["colors"])) if p["colors"] else t(p["kicker"])
 
 
-def minis(p, big):
-    """Petit indicateur en bas de l'image : quelques autres coloris + « +N »."""
+_DOTS = {}
+
+
+def dot(src):
+    """Les 2 teintes principales du leurre (photo réelle) → pastille ronde coupée en deux."""
+    if src not in _DOTS:
+        from PIL import Image
+        im = Image.open(os.path.join(ROOT, src)).convert("RGBA")
+        im.thumbnail((160, 160))
+        px = [p[:3] for p in im.getdata() if p[3] > 200]
+        q = Image.new("RGB", (len(px), 1)); q.putdata(px)
+        pal = q.quantize(colors=4, method=Image.Quantize.MEDIANCUT)
+        counts = sorted(pal.getcolors(), reverse=True)
+        palette = pal.getpalette()
+        cols = ["#%02x%02x%02x" % tuple(palette[k * 3:k * 3 + 3]) for _, k in counts[:2]]
+        _DOTS[src] = cols if len(cols) == 2 else cols * 2
+    return _DOTS[src]
+
+
+def dots(p, big):
+    """À droite du nom : quelques pastilles des coloris disponibles + « +N »."""
     if not p["colors"]:
         return ""
-    others = [c for i, c in enumerate(p["colors"]) if i != p["start"]]
-    show = others[:7 if big else 4]
-    rest = len(others) - len(show)
-    imgs = "".join(f'<img src="{src}" alt="" loading="lazy" title="{e(n)}">' for _, n, src in show)
+    n = 6 if big else 4
+    idx = sorted({round(i * (len(p["colors"]) - 1) / (n - 1)) for i in range(n)})  # répartis sur toute la gamme
+    show = [p["colors"][i] for i in idx]
+    rest = len(p["colors"]) - len(show)
+    d = "".join(f'<i style="--a:{a};--b:{b}" title="{e(n)}"></i>' for (_, n, src) in show for a, b in [dot(src)])
     more = f"<b>+{rest}</b>" if rest > 0 else ""
-    return f'<span class="minis" aria-label="{e(colours_n(len(p["colors"])))}">{imgs}{more}</span>'
+    return f'<span class="dots" aria-label="{e(colours_n(len(p["colors"])))}">{d}{more}</span>'
 
 
 def item(p, big=False):
     return f"""<a class="item{' item-big' if big else ''}" href="{url('producto-' + p['slug'])}">
-  <span class="item-img{' is-photo' if not p['colors'] and not p['wide'] else ''}"><img src="{p['img']}" alt="" loading="lazy">{minis(p, big)}</span>
-  <span class="item-row"><span class="item-name">{e(p['name'])}</span><span class="item-price">{price(p['slug'])}</span></span>
-  <span class="item-meta">{e(meta(p))}</span>
+  <span class="item-img{' is-photo' if not p['colors'] and not p['wide'] else ''}"><img src="{p['img']}" alt="" loading="lazy"></span>
+  <span class="item-row"><span class="item-name">{e(p['name'])}</span>{dots(p, big) if big else ""}<span class="item-price">{price(p['slug'])}</span></span>
+  <span class="item-meta">{e(meta(p))}{"" if big else dots(p, big)}</span>
 </a>"""
 
 
