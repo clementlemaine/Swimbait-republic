@@ -64,7 +64,14 @@ PRODUCTS = [glide("126"), glide("176"), glide("236"),
          desc=["Logo bordado en el panel central y visera estampada. La malla transpirable te mantiene fresco y el cierre snapback ajustable es antióxido."],
          specs=[("Talla", "Única"), ("Cierre", "Snapback ajustable, antióxido"), ("Malla", "Transpirable")]),
 ]
-CATS = [("swimbaits", "Swimbaits"), ("accesorios", "Accesorios"), ("canas", "Cañas"), ("ropa", "Ropa")]
+# Les 4 rubriques de leur page d'accueil actuelle, avec leurs dessins (img/brand/cat-*.webp).
+CATS = [
+    ("swimbaits", "Swimbaits", "Glideway 126 · 176 · 236", "img/brand/cat-glideway.webp"),
+    ("accesorios", "Accesorios", "Spare Tails · Lead Stickers", "img/brand/cat-sinkers.webp"),
+    ("canas", "Cañas", "Sneak Attack 711", "img/brand/cat-rods.webp"),
+    ("ropa", "Ropa", "Flat Cap", "img/brand/cat-apparel.webp"),
+]
+CAT_OF = {k: (n, sub, img) for k, n, sub, img in CATS}
 
 
 def price(slug):
@@ -75,10 +82,19 @@ def price(slug):
 # ---------------------------------------------------------------- GABARIT
 CART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>'
 BACK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# barre d'état de l'iPhone (seulement dans le cadre « téléphone » sur ordinateur)
+STATUS = ('<div class="status" aria-hidden="true"><span>9:41</span><span class="status-r">'
+          '<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
+          '<svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.3 6.8a6.6 6.6 0 0 1 9.4 0l-1.5 1.5a4.5 4.5 0 0 0-6.4 0zM1 4.5a9.9 9.9 0 0 1 14 0l-1.5 1.5a7.8 7.8 0 0 0-11 0z"/></svg>'
+          '<svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" opacity=".45"/></svg>'
+          '</span></div>')
 
 
-def page(title, body, back=None, cls=""):
-    left = (f'<a class="top-back" href="{back}" aria-label="Volver">{BACK_ICON}</a>' if back else "")
+def page(title, body, back=None, cls="", splash=False):
+    left = f'<a class="top-back" href="{back}" aria-label="Volver">{BACK_ICON}</a>' if back else ""
+    logo = "" if cls == "is-home" else '<a class="top-logo" href="index.html" aria-label="Swimbait Republic"><img src="img/brand/logo.png" alt="Swimbait Republic" width="121" height="30"></a>'
+    sp = '<div class="splash" data-splash><img src="img/brand/logo.png" alt="" width="190" height="47"></div>' if splash else ""
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -93,12 +109,17 @@ def page(title, body, back=None, cls=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Black+Ops+One&display=swap">
 <link rel="stylesheet" href="css/shop.css?v={V}">
+<script>try{{if(sessionStorage.getItem('sr-splash'))document.documentElement.classList.add('no-splash')}}catch(e){{}}</script>
 </head>
 <body class="{cls}">
+<div class="phone">
+<div class="island" aria-hidden="true"></div>
+{STATUS}
 <div class="app">
+{sp}
 <header class="top">
   {left}
-  <a class="top-logo" href="index.html" aria-label="Swimbait Republic"><img src="img/brand/logo.png" alt="Swimbait Republic" width="121" height="30"></a>
+  {logo}
   <a class="top-cart" href="carrito.html" aria-label="Carrito">{CART_ICON}<span class="badge" data-count hidden>0</span></a>
 </header>
 <main id="main">
@@ -108,8 +129,10 @@ def page(title, body, back=None, cls=""):
   <p class="foot-social">{"".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u, _ in B.SOCIAL[:3])}</p>
   <p class="foot-c">© Swimbait Republic</p>
 </footer>
-</div>
 <div class="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<div class="home-ind" aria-hidden="true"></div>
+</div>
 <script src="js/shop.js?v={V}"></script>
 </body>
 </html>
@@ -134,25 +157,31 @@ def item(p, big=False):
 
 
 def home():
-    tabs = "".join(f'<a href="#{k}">{n}</a>' for k, n in CATS)
-    secs = ""
-    for k, n in CATS:
-        items = [p for p in PRODUCTS if p["cat"] == k]
-        big = k == "swimbaits"
-        secs += (f'<section class="sec" id="{k}"><h2 class="sec-t">{n}</h2>'
-                 f'<div class="{"list" if big else "grid"}">{"".join(item(p, big) for p in items)}</div></section>')
+    tiles = "".join(
+        f'<a class="tile" href="categoria-{k}.html"><span class="tile-img"><img src="{img}" alt="" width="500" height="335"></span>'
+        f'<span class="tile-name">{n}{ARROW}</span><span class="tile-sub">{e(sub)}</span></a>'
+        for k, n, sub, img in CATS)
     body = f"""
-<section class="intro">
-  <p class="eyebrow">Diseñado en el garaje, probado en todo el mundo</p>
-  <h1>Glideway</h1>
-  <p class="intro-sub">126 · 176 · 236</p>
-  <img src="img/products/glideway-176-hero.webp" alt="Glideway 176" width="1013" height="259">
-  <a class="intro-link" href="#swimbaits">Ver la gama</a>
+<section class="hub">
+  <img class="hub-logo" src="img/brand/logo.png" alt="Swimbait Republic" width="230" height="57">
+  <p class="hub-tag">Diseñado en el garaje, probado en todo el mundo</p>
+  <nav class="tiles" aria-label="Categorías">{tiles}</nav>
+</section>"""
+    return page("Swimbait Republic — Tienda", body, cls="is-home", splash=True)
+
+
+def category(k):
+    n, sub, img = CAT_OF[k]
+    items = [p for p in PRODUCTS if p["cat"] == k]
+    big = k == "swimbaits"
+    body = f"""
+<section class="cat-head">
+  <div><p class="eyebrow">Categoría</p><h1>{n}</h1><p class="cat-sub">{e(sub)}</p></div>
+  <img src="{img}" alt="" width="500" height="335">
 </section>
-<nav class="tabs" aria-label="Categorías">{tabs}</nav>
-{secs}
+<section class="sec"><div class="{"list" if big else "grid"}">{"".join(item(p, big) for p in items)}</div></section>
 <p class="proto">Prototipo · precios a definir</p>"""
-    return page("Swimbait Republic — Tienda", body, cls="is-home")
+    return page(f"{n} — Swimbait Republic", body, back="index.html", cls="is-cat")
 
 
 def product(p):
@@ -190,7 +219,7 @@ def product(p):
   <div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output data-qty>1</output><button type="button" data-q="1" aria-label="Más">+</button></div>
   <button type="button" class="btn" data-add>Añadir al carrito</button>
 </div>"""
-    return page(f"{p['name']} — Swimbait Republic", body, back="index.html", cls="is-product")
+    return page(f"{p['name']} — Swimbait Republic", body, back=f"categoria-{p['cat']}.html", cls="is-product")
 
 
 def cart():
@@ -207,7 +236,7 @@ def cart():
     <div class="sum-row"><span>Envío</span><span>A definir</span></div>
     <div class="sum-row sum-total"><span>Total</span><strong data-sum-total>— €</strong></div>
   </div>
-  <p class="proto" data-cart-sum-note>Prototipo · precios y envío a definir</p>
+  <p class="proto">Prototipo · precios y envío a definir</p>
 </div>
 <div class="buybar" data-cart-bar hidden><button type="button" class="btn" data-checkout>Finalizar compra</button></div>
 <div class="sheet" data-sheet hidden>
@@ -222,6 +251,8 @@ def cart():
 
 def main():
     pages = {"index.html": home(), "carrito.html": cart()}
+    for k, *_ in CATS:
+        pages[f"categoria-{k}.html"] = category(k)
     for p in PRODUCTS:
         pages[f"producto-{p['slug']}.html"] = product(p)
     for name, txt in pages.items():

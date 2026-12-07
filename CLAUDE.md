@@ -10,7 +10,7 @@ Objectif de la refonte : donner une vraie personnalité (registre « République
 ## V2 — boutique mobile (demande du client, 2026-12-07)
 
 Retour du client (Instagram) : il veut une **webshop pour mobile, « mega simple », 50-100 SKU max**, « muy diferente », « mucho más simple, menos interactivo ». La version ordinateur, ils l'ont déjà. Budget pas encore donné (« aún no sé cómo de posible es que lleguemos a un acuerdo »).
-- Racine du site = la boutique, générée par `shop.py` (espagnol seul, sans animation) : `index.html` (catégories + produits), `producto-*.html` (7 produits, 79 références avec les coloris), `carrito.html` (panier gardé dans le navigateur).
+- Racine du site = la boutique, générée par `shop.py` (espagnol seul, sans animation) : `index.html` (écran d'ouverture olive + leurs 4 rubriques dessinées), `categoria-*.html` (4), `producto-*.html` (7 produits, 79 références avec les coloris), `carrito.html` (panier gardé dans le navigateur).
 - **Prix** : inconnus → « — € ». À remplir dans `PRICES` de `shop.py`. **Paiement** : maquette (« Pago a conectar ») ; pistes si suite : Shopify ou Stripe.
 - L'ancien prototype (V1 ci-dessous) est généré par `build.py` dans `v1/` → …/Swimbait-republic/v1/
 

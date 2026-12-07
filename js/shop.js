@@ -86,6 +86,13 @@
     renderCart();
   }
 
+  // écran d'ouverture : glisse vers le haut, une seule fois par visite
+  var splash = $("[data-splash]");
+  if (splash && !document.documentElement.classList.contains("no-splash")) {
+    setTimeout(function () { splash.classList.add("out"); }, 900);
+    try { sessionStorage.setItem("sr-splash", "1"); } catch (e) {}
+  }
+
   badge();
   // le panier se met à jour si on revient sur la page avec le bouton retour
   window.addEventListener("pageshow", function () { memory = load() || memory; badge(); if (list) renderCart(); });
