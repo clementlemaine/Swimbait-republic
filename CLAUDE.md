@@ -13,7 +13,7 @@ Retour du client (Instagram) : il veut une **webshop pour mobile, « mega simple
 - Racine du site = la boutique, générée par `shop.py` (espagnol seul, sans animation) : `index.html` (écran d'ouverture olive + leurs 4 rubriques dessinées), `categoria-*.html` (4), `producto-*.html` (7 produits, 79 références avec les coloris), `carrito.html` (panier gardé dans le navigateur).
 - 3 langues (ES par défaut, `-en`, `-fr`) et 2 thèmes (foncé olive par défaut / clair beige `#e6dfcd`) : sélecteurs en bas de chaque page. Dessins en version claire : `img/brand/cat-*-light.webp`.
 - Sur ordinateur, le site s'affiche dans un cadre iPhone (Dynamic Island, barre d'état, barre du bas) ; sur téléphone, plein écran.
-- Photo principale du 126 = Aurora Shad (le Bone Soldier 126 est pris un peu de dessus, on voit le dos) : `HERO` dans `shop.py`.
+- Photo principale = Bone Soldier pour les 3 Glideway. TOUTES leurs photos du 126 sont prises un peu de dessus (on voit le dos) : demander au client une photo de profil. Sous chaque image : petit indicateur des autres coloris.
 - **Prix** : inconnus → « — € ». À remplir dans `PRICES` de `shop.py`. **Paiement** : maquette (« Pago a conectar ») ; pistes si suite : Shopify ou Stripe.
 - L'ancien prototype (V1 ci-dessous) est généré par `build.py` dans `v1/` → …/Swimbait-republic/v1/
 

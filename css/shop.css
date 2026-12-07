@@ -205,3 +205,12 @@ main { flex: 1; }
 @media (min-width: 700px) and (max-height: 800px) { .phone { zoom: .74; } }
 /* logo aux lettres blanches : posé sur une pastille olive en thème clair */
 :root[data-theme="light"] .hub-logo { box-sizing: content-box; padding: 14px 22px; border-radius: 16px; background: var(--olive); }
+/* petit indicateur des autres coloris, en bas de l'image */
+.item-img { position: relative; }
+.item-img > img:first-child { min-height: 0; }
+.minis { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 4px; pointer-events: none; }
+.minis img { width: 30px; height: 12px; object-fit: contain; opacity: .9; }
+.minis b { margin-left: 3px; font: 600 10px/1 var(--f-b); letter-spacing: .04em; color: var(--muted); }
+.item-big .item-img { padding-bottom: 28px; }
+.grid .minis img { width: 22px; height: 12px; }
+.grid .item-img.has-minis, .grid .item-img:has(.minis) { padding-bottom: 26px; }

@@ -85,8 +85,9 @@ JS_UI = dict(
 PRICES = {"glideway-126": None, "glideway-176": None, "glideway-236": None,
           "spare-tail": None, "lead-stickers": None, "sneak-attack-711": None, "flat-cap": None}
 
-# Photo principale : le Bone Soldier du 126 est pris un peu de dessus (on voit le dos) → Aurora Shad, bien de profil.
-HERO = {"126": "38"}
+# Photo principale de chaque modèle : Bone Soldier pour les trois (demande de Clément, 2026-12-08).
+# Attention : TOUTES leurs photos du 126 sont prises un peu de dessus (on voit le dos) → demander au client une photo de profil.
+HERO = {}
 
 
 def glide(k):
@@ -253,9 +254,21 @@ def meta(p):
     return colours_n(len(p["colors"])) if p["colors"] else t(p["kicker"])
 
 
+def minis(p, big):
+    """Petit indicateur en bas de l'image : quelques autres coloris + « +N »."""
+    if not p["colors"]:
+        return ""
+    others = [c for i, c in enumerate(p["colors"]) if i != p["start"]]
+    show = others[:7 if big else 4]
+    rest = len(others) - len(show)
+    imgs = "".join(f'<img src="{src}" alt="" loading="lazy" title="{e(n)}">' for _, n, src in show)
+    more = f"<b>+{rest}</b>" if rest > 0 else ""
+    return f'<span class="minis" aria-label="{e(colours_n(len(p["colors"])))}">{imgs}{more}</span>'
+
+
 def item(p, big=False):
     return f"""<a class="item{' item-big' if big else ''}" href="{url('producto-' + p['slug'])}">
-  <span class="item-img{' is-photo' if not p['colors'] and not p['wide'] else ''}"><img src="{p['img']}" alt="" loading="lazy"></span>
+  <span class="item-img{' is-photo' if not p['colors'] and not p['wide'] else ''}"><img src="{p['img']}" alt="" loading="lazy">{minis(p, big)}</span>
   <span class="item-row"><span class="item-name">{e(p['name'])}</span><span class="item-price">{price(p['slug'])}</span></span>
   <span class="item-meta">{e(meta(p))}</span>
 </a>"""
