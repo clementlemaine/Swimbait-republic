@@ -7,6 +7,13 @@ Clément mène ce projet **seul**.
 
 Objectif de la refonte : donner une vraie personnalité (registre « République » militaire / carnet de terrain), un vrai parcours au scroll, une page par produit, plus visuel.
 
+## V2 — boutique mobile (demande du client, 2026-12-07)
+
+Retour du client (Instagram) : il veut une **webshop pour mobile, « mega simple », 50-100 SKU max**, « muy diferente », « mucho más simple, menos interactivo ». La version ordinateur, ils l'ont déjà. Budget pas encore donné (« aún no sé cómo de posible es que lleguemos a un acuerdo »).
+- Racine du site = la boutique, générée par `shop.py` (espagnol seul, sans animation) : `index.html` (catégories + produits), `producto-*.html` (7 produits, 79 références avec les coloris), `carrito.html` (panier gardé dans le navigateur).
+- **Prix** : inconnus → « — € ». À remplir dans `PRICES` de `shop.py`. **Paiement** : maquette (« Pago a conectar ») ; pistes si suite : Shopify ou Stripe.
+- L'ancien prototype (V1 ci-dessous) est généré par `build.py` dans `v1/` → …/Swimbait-republic/v1/
+
 ## Charte = celle du site actuel (demande de Clément, 2026-11-19)
 
 Relevée dans leur CSS : fond clair `#f8f8f8` / blanc, vert olive `#3e4939` (en-tête avec leur image camo `img/brand/header.webp`, pied de page, boutons, bandeaux specs), kaki `#c8c8b1` / `#cdd5c6`, rouge `#c10e2f` / `#a51632` en petite touche. Polices : Barlow Condensed, Barlow, Black Ops One (noms produits). Tableaux de specs au format de leurs fiches (en-tête olive, cellules grises). Les dessins de catégories de l'accueil sont les leurs (`img/brand/cat-*.webp`).

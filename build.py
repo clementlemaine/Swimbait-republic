@@ -11,9 +11,10 @@ l'espagnol sont des traductions. On modifie ici, puis :  python3 build.py
 import html
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "20261120-1007"  # numéro de version des fichiers css/js (mis à jour par maj.sh)
+V = "20261207-2020"  # numéro de version des fichiers css/js (mis à jour par maj.sh)
 LANGS = ["es", "en", "fr"]          # l'espagnol est la langue par défaut (pages sans suffixe)
 DEFAULT = "es"
 CUR = {"lang": DEFAULT}
@@ -951,7 +952,17 @@ def contact():
 
 # ---------------------------------------------------------------- BUILD
 
+# Depuis 2026-12, ce prototype V1 vit dans v1/ (la racine = boutique mobile, voir shop.py).
+# Les pages sont générées dans v1/ et leurs chemins d'images / css / js / vidéos remontent d'un dossier.
+OUT = os.path.join(ROOT, "v1")
+
+
+def to_v1(page):
+    return re.sub(r"""(["'(,\s])((?:img|css|js|media)/)""", r"\1../\2", page)
+
+
 def main():
+    os.makedirs(OUT, exist_ok=True)
     pages = {"index": home, "swimbaits": swimbaits, "accessories": accessories, "sneak-attack-711": rod,
              "apparel": apparel, "about": about, "dealers": dealers, "contact": contact}
     for k in ORDER:
@@ -960,8 +971,8 @@ def main():
     for lang in LANGS:
         CUR["lang"] = lang
         for slug, fn in pages.items():
-            with open(os.path.join(ROOT, url(slug, lang)), "w", encoding="utf-8") as f:
-                f.write(fn())
+            with open(os.path.join(OUT, url(slug, lang)), "w", encoding="utf-8") as f:
+                f.write(to_v1(fn()))
             n += 1
     print(n, "pages générées (EN / FR / ES)")
 
