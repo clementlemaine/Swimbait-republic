@@ -1,7 +1,9 @@
 /* Boutique mobile Swimbait Republic — panier gardé dans le navigateur (prototype, sans paiement). */
 (function () {
   "use strict";
-  var KEY = "sr-cart-v1";
+  // chaque prototype garde son panier / thème / écran d'ouverture (suffixe vide = prototype 1, "-b" = prototype 2)
+  var SFX = document.body.getAttribute("data-store") || "";
+  var KEY = "sr-cart-v1" + SFX;
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
@@ -95,7 +97,7 @@
   var splash = $("[data-splash]");
   if (splash && !document.documentElement.classList.contains("no-splash")) {
     setTimeout(function () { splash.classList.add("out"); }, 900);
-    try { sessionStorage.setItem("sr-splash", "1"); } catch (e) {}
+    try { sessionStorage.setItem("sr-splash" + SFX, "1"); } catch (e) {}
   }
 
   // thème foncé (olive, par défaut) / clair (beige), mémorisé dans ce navigateur
@@ -108,7 +110,7 @@
     b.addEventListener("click", function () {
       var m = b.getAttribute("data-theme-set");
       root.setAttribute("data-theme", m);
-      try { localStorage.setItem("sr-theme", m); } catch (e) {}
+      try { localStorage.setItem("sr-theme" + SFX, m); } catch (e) {}
       markTheme();
     });
   });

@@ -1,0 +1,62 @@
+/* PROTOTYPE 2 — même boutique, plus de contraste : blocs verts olive, détails rouges.
+   Chargé après shop.css, seulement sur les pages du dossier b/. */
+
+/* foncé : fond presque noir, blocs olive bien verts */
+:root[data-variant="b"] {
+  --bg: #1b201a; --surface: #262d24; --surface-2: #3e4939; --ink: #ffffff; --text: #e6e5d8; --muted: #a8aa93;
+  --line: rgba(200, 200, 177, .16); --top: #3e4939; --btn: #c10e2f; --btn-ink: #fff; --tile: #3e4939; --art-op: .9;
+}
+/* clair : fond beige, blocs olive bien verts */
+:root[data-variant="b"][data-theme="light"] {
+  --bg: #e6dfcd; --surface: #dad2bc; --surface-2: #f3eee2; --ink: #2f3a2a; --text: #2f342b; --muted: #6f6b59;
+  --line: #cbc2a9; --top: #3e4939; --btn: #c10e2f; --btn-ink: #fff; --tile: #3e4939; --art-op: .9;
+}
+
+/* dessins : toujours en traits kaki sur les blocs verts */
+:root[data-variant="b"][data-variant] .art-d, :root[data-variant="b"][data-variant] .art-l { display: none !important; }
+:root[data-variant="b"][data-variant] .art-k { display: block !important; }
+
+/* en-tête : bande olive + filet rouge, comme leur site */
+[data-variant="b"] .top { border-bottom: 3px solid var(--red); }
+[data-variant="b"] .is-home .top { border-bottom: 0; color: var(--ink); }
+
+/* accueil */
+[data-variant="b"] .hub-logo { box-sizing: content-box; padding: 16px 24px; border-radius: 16px; background: var(--olive); box-shadow: inset 0 -3px 0 var(--red); }
+[data-variant="b"] .hub-tag { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink); }
+[data-variant="b"] .hub-tag::before, [data-variant="b"] .hub-tag::after { content: ""; width: 18px; height: 2px; background: var(--red); }
+[data-variant="b"] .tile { box-shadow: none; }
+[data-variant="b"] .tile-name { color: #fff; }
+[data-variant="b"] .tile-name svg { color: var(--red); width: 20px; height: 20px; }
+[data-variant="b"] .tile-sub { color: var(--khaki); }
+[data-variant="b"] .tile:active { box-shadow: inset 0 0 0 2px var(--red); }
+[data-variant="b"] .tile .tile-name { border-top: 1px solid rgba(200, 200, 177, .18); padding-top: 12px; margin-top: 2px; }
+
+/* page de catégorie : bloc olive + filet rouge */
+[data-variant="b"] .cat-head { background: var(--olive); border-bottom: 3px solid var(--red); }
+[data-variant="b"] .cat-head h1 { color: #fff; }
+[data-variant="b"] .cat-head .eyebrow { color: var(--khaki); }
+[data-variant="b"] .cat-sub { color: var(--khaki); }
+
+/* produits */
+[data-variant="b"] .item-price, [data-variant="b"] .pd-price { color: var(--red); font-weight: 700; }
+[data-variant="b"][data-theme="light"] .item-img { background: #f3eee2; }
+[data-variant="b"] .dots b { color: var(--red); }
+[data-variant="b"] .sw.is-on { box-shadow: inset 0 0 0 2px var(--red); }
+[data-variant="b"] .pick-label strong { color: var(--red); }
+[data-variant="b"] .note { border-left-color: var(--red); }
+[data-variant="b"] .sec-t::before { content: ""; width: 14px; height: 2px; background: var(--red); }
+[data-variant="b"] .pd-head h1 { color: var(--ink); }
+[data-variant="b"] .specs div:nth-child(odd) { background: var(--surface); }
+[data-variant="b"] .specs div { padding-left: 10px; padding-right: 10px; border-bottom: 0; border-radius: 8px; }
+
+/* panier */
+[data-variant="b"] .sum-total { border-top-color: var(--red); }
+[data-variant="b"] .sum-total strong { color: var(--red); }
+
+/* pied de page : sélecteurs en rouge */
+[data-variant="b"] .foot { background: var(--olive); border-top: 3px solid var(--red); color: var(--khaki); }
+[data-variant="b"] .foot .seg { background: rgba(0, 0, 0, .18); box-shadow: none; }
+[data-variant="b"] .foot .seg a, [data-variant="b"] .foot .seg button { color: var(--khaki); }
+[data-variant="b"] .foot .seg [aria-current="true"], [data-variant="b"] .foot .seg [aria-pressed="true"] { background: var(--red); color: #fff; }
+[data-variant="b"] .foot-social a { color: #fff; }
+[data-variant="b"] .toast { background: var(--olive); box-shadow: inset 0 -3px 0 var(--red), 0 8px 24px rgba(0, 0, 0, .3); }

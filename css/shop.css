@@ -213,3 +213,23 @@ main { flex: 1; }
 .grid .dots i { width: 10px; height: 10px; }
 .grid .dots b { font-size: 10px; }
 .item-row { align-items: center; }
+
+/* 3e version des dessins (traits kaki) : seulement pour le prototype 2 */
+.art-k { display: none !important; }
+
+/* affiché dans un iPhone de la page de présentation (iframe) : barre d'état, île, barre du bas */
+html.in-frame { scrollbar-width: none; }
+html.in-frame::-webkit-scrollbar { display: none; }
+html.in-frame .island { display: block; position: fixed; z-index: 95; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; }
+html.in-frame .status { display: flex; position: fixed; z-index: 90; top: 0; left: 0; right: 0; height: 52px; padding: 4px 30px 0 40px; align-items: center; justify-content: space-between;
+  color: #fff; font: 600 16px/1 -apple-system, "SF Pro Text", var(--f-b); pointer-events: none; }
+html.in-frame .status-r { display: flex; align-items: center; gap: 6px; }
+html.in-frame .status svg { width: auto; height: 12px; fill: currentColor; }
+html.in-frame[data-theme="light"] .is-home .status { color: #1d201c; }
+html.in-frame .home-ind { display: block; position: fixed; z-index: 95; bottom: 8px; left: 50%; width: 136px; height: 5px; margin-left: -68px; border-radius: 3px; background: var(--ink); }
+html.in-frame .top { height: 104px; padding-top: 48px; }
+html.in-frame .buybar { padding-bottom: 30px; }
+html.in-frame .toast { bottom: 104px; }
+html.in-frame .sheet-box { padding-bottom: 34px; }
+html.in-frame .foot { padding-bottom: 46px; }
+html.in-frame .is-product .foot, html.in-frame .is-cart .foot { padding-bottom: 120px; }

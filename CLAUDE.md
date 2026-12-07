@@ -10,7 +10,8 @@ Objectif de la refonte : donner une vraie personnalité (registre « République
 ## V2 — boutique mobile (demande du client, 2026-12-07)
 
 Retour du client (Instagram) : il veut une **webshop pour mobile, « mega simple », 50-100 SKU max**, « muy diferente », « mucho más simple, menos interactivo ». La version ordinateur, ils l'ont déjà. Budget pas encore donné (« aún no sé cómo de posible es que lleguemos a un acuerdo »).
-- Racine du site = la boutique, générée par `shop.py` (espagnol seul, sans animation) : `index.html` (écran d'ouverture olive + leurs 4 rubriques dessinées), `categoria-*.html` (4), `producto-*.html` (7 produits, 79 références avec les coloris), `carrito.html` (panier gardé dans le navigateur).
+- **Lien à envoyer = racine** : `index.html` = page de présentation avec **2 iPhones côte à côte** (iframes) : prototype 1 (racine, `inicio.html`…) et prototype 2 (dossier `b/`, mêmes pages + `css/shop-b.css` : fond plus sombre, blocs olive, détails rouges). Sur téléphone : 2 boutons. Paniers / thèmes séparés par prototype.
+- Boutique générée par `shop.py` (espagnol seul, sans animation) : `inicio.html` (écran d'ouverture olive + leurs 4 rubriques dessinées), `categoria-*.html` (4), `producto-*.html` (7 produits, 79 références avec les coloris), `carrito.html` (panier gardé dans le navigateur).
 - 3 langues (ES par défaut, `-en`, `-fr`) et 2 thèmes (foncé olive par défaut / clair beige `#e6dfcd`) : sélecteurs en bas de chaque page. Dessins en version claire : `img/brand/cat-*-light.webp`.
 - Sur ordinateur, le site s'affiche dans un cadre iPhone (Dynamic Island, barre d'état, barre du bas) ; sur téléphone, plein écran.
 - Photo principale = Bone Soldier pour les 3 Glideway. TOUTES leurs photos du 126 sont prises un peu de dessus (on voit le dos) : demander au client une photo de profil. À droite du nom : pastilles rondes des coloris (2 teintes calculées sur la vraie photo, fonction `dot` de shop.py).

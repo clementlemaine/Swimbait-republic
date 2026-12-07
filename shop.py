@@ -2,7 +2,9 @@
 """Boutique mobile (V2) — demande du client, 2026-12 : « webshop para mobile mega simple, 50-100 SKU max ».
 
 Génère à la racine, en 3 langues (espagnol par défaut, comme la V1) :
-    index.html            accueil : écran d'ouverture olive + leurs 4 rubriques dessinées
+    index.html            page de présentation : les 2 prototypes côte à côte (2 iPhones)
+    inicio.html           accueil boutique : écran d'ouverture olive + leurs 4 rubriques dessinées
+    b/…                   prototype 2 (mêmes pages, css/shop-b.css : plus de contraste)
     categoria-*.html      une page par rubrique
     producto-*.html       une fiche par produit (coloris, quantité, ajout au panier)
     carrito.html          panier (gardé dans le navigateur)
@@ -18,6 +20,7 @@ PAIEMENT : maquette (« pago a conectar »).
 import html
 import json
 import os
+import re
 
 import build as B
 from build import L
@@ -26,7 +29,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 V = B.V
 e = html.escape
 LANGS = ["es", "en", "fr"]
-CUR = {"lang": "es"}
+CUR = {"lang": "es", "var": "a"}
 
 
 def t(x):
@@ -195,12 +198,14 @@ def settings(slug):
 def page(slug, title, body, back=None, cls="", splash=False):
     lang = CUR["lang"]
     left = f'<a class="top-back" href="{back}" aria-label="{t(UI["back"])}">{BACK_ICON}</a>' if back else ""
-    logo = "" if cls == "is-home" else f'<a class="top-logo" href="{url("index")}" aria-label="Swimbait Republic"><img src="img/brand/logo.png" alt="Swimbait Republic" width="121" height="30"></a>'
+    logo = "" if cls == "is-home" else f'<a class="top-logo" href="{url("inicio")}" aria-label="Swimbait Republic"><img src="img/brand/logo.png" alt="Swimbait Republic" width="121" height="30"></a>'
     sp = '<div class="splash" data-splash><img src="img/brand/logo.png" alt="" width="190" height="47"></div>' if splash else ""
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(slug, l)}">' for l in LANGS)
     js = e(json.dumps({k: t(v) for k, v in JS_UI.items()}, ensure_ascii=False))
+    sfx = "" if CUR["var"] == "a" else "-" + CUR["var"]
+    extra_css = f'<link rel="stylesheet" href="css/shop-b.css?v={V}">\n' if CUR["var"] == "b" else ""
     return f"""<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}" data-variant="{CUR['var']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -214,9 +219,9 @@ def page(slug, title, body, back=None, cls="", splash=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Black+Ops+One&display=swap">
 <link rel="stylesheet" href="css/shop.css?v={V}">
-<script>(function(d){{try{{if(sessionStorage.getItem('sr-splash'))d.classList.add('no-splash');var m=localStorage.getItem('sr-theme');if(m)d.setAttribute('data-theme',m)}}catch(e){{}}}})(document.documentElement)</script>
+{extra_css}<script>(function(d){{if(window.top!==window.self)d.classList.add('in-frame');try{{if(sessionStorage.getItem('sr-splash{sfx}'))d.classList.add('no-splash');var m=localStorage.getItem('sr-theme{sfx}');if(m)d.setAttribute('data-theme',m)}}catch(e){{}}}})(document.documentElement)</script>
 </head>
-<body class="{cls}" data-ui="{js}" data-cart-url="{url('carrito')}">
+<body class="{cls}" data-store="{sfx}" data-ui="{js}" data-cart-url="{url('carrito')}">
 <div class="phone">
 <div class="island" aria-hidden="true"></div>
 {STATUS}
@@ -298,7 +303,8 @@ def art(img):
     """Leur dessin : version d'origine (thème foncé) + version traits olive sur transparent (thème clair)."""
     light = img.replace(".webp", "-light.webp")
     return (f'<img class="art art-d" src="{img}" alt="" width="500" height="335">'
-            f'<img class="art art-l" src="{light}" alt="" width="500" height="335" loading="lazy">')
+            f'<img class="art art-l" src="{light}" alt="" width="500" height="335">'
+            f'<img class="art art-k" src="{img.replace(".webp", "-khaki.webp")}" alt="" width="500" height="335">')
 
 
 def home():
@@ -312,7 +318,7 @@ def home():
   <p class="hub-tag">{t(B.U['tagline'])}</p>
   <nav class="tiles" aria-label="{t(UI['category'])}">{tiles}</nav>
 </section>"""
-    return page("index", f"Swimbait Republic — {t(UI['shop'])}", body, cls="is-home", splash=True)
+    return page("inicio", f"Swimbait Republic — {t(UI['shop'])}", body, cls="is-home", splash=True)
 
 
 def category(k):
@@ -326,7 +332,7 @@ def category(k):
 </section>
 <section class="sec"><div class="{"list" if big else "grid"}">{"".join(item(p, big) for p in items)}</div></section>
 <p class="proto">{t(UI['proto'])}</p>"""
-    return page(f"categoria-{k}", f"{t(n)} — Swimbait Republic", body, back=url("index"), cls="is-cat")
+    return page(f"categoria-{k}", f"{t(n)} — Swimbait Republic", body, back=url("inicio"), cls="is-cat")
 
 
 def product(p):
@@ -374,7 +380,7 @@ def cart():
   <div data-cart-list></div>
   <div class="cart-empty" data-cart-empty hidden>
     <p>{t(UI['empty'])}</p>
-    <a class="btn btn-ghost" href="{url('index')}">{t(UI['see'])}</a>
+    <a class="btn btn-ghost" href="{url('inicio')}">{t(UI['see'])}</a>
   </div>
   <div class="cart-sum" data-cart-sum hidden>
     <div class="sum-row"><span>{t(UI['items'])}</span><span data-sum-n>0</span></div>
@@ -391,24 +397,70 @@ def cart():
     <button type="button" class="btn" data-sheet-close>{t(UI['ok'])}</button>
   </div>
 </div>"""
-    return page("carrito", f"{t(UI['cart'])} — Swimbait Republic", body, back=url("index"), cls="is-cart")
+    return page("carrito", f"{t(UI['cart'])} — Swimbait Republic", body, back=url("inicio"), cls="is-cart")
+
+
+def to_sub(page):
+    """Pages du prototype 2 (dossier b/) : les chemins img/ css/ js/ remontent d'un dossier."""
+    return re.sub(r"""(["'(,\s])((?:img|css|js)/)""", r"\1../\2", page)
+
+
+def showcase():
+    """Page d'accueil du lien : les 2 prototypes côte à côte dans 2 iPhones (boutons sur téléphone)."""
+    phones = "".join(f"""<figure class="sc-col">
+  <figcaption><b>Prototipo {n}</b><span>{d}</span></figcaption>
+  <div class="sc-phone"><iframe src="{src}" title="Prototipo {n}" loading="eager"></iframe></div>
+</figure>""" for n, src, d in [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Más contraste · detalles rojos y verdes")])
+    links = "".join(f'<a class="sc-btn" href="{src}"><b>Prototipo {n}</b><span>{d}</span></a>' for n, src, d in
+                    [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Más contraste · detalles rojos y verdes")])
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swimbait Republic — Prototipos tienda móvil</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1f19">
+<link rel="icon" type="image/png" href="img/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/showcase.css?v={V}">
+</head>
+<body>
+<header class="sc-head">
+  <img src="img/brand/logo.png" alt="Swimbait Republic" width="150" height="37">
+  <p>Tienda móvil · 2 prototipos · navega dentro de cada teléfono</p>
+</header>
+<main class="sc-phones">{phones}</main>
+<nav class="sc-links">{links}</nav>
+</body>
+</html>
+"""
 
 
 def main():
     n = 0
-    for lang in LANGS:
-        CUR["lang"] = lang
-        pages = {"index": home(), "carrito": cart()}
-        for k, *_ in CATS:
-            pages[f"categoria-{k}"] = category(k)
-        for p in PRODUCTS:
-            pages[f"producto-{p['slug']}"] = product(p)
-        for slug, txt in pages.items():
-            with open(os.path.join(ROOT, url(slug)), "w", encoding="utf-8") as f:
-                f.write(txt)
-            n += 1
+    for var in ["a", "b"]:
+        CUR["var"] = var
+        out = ROOT if var == "a" else os.path.join(ROOT, var)
+        os.makedirs(out, exist_ok=True)
+        for lang in LANGS:
+            CUR["lang"] = lang
+            pages = {"inicio": home(), "carrito": cart()}
+            for k, *_ in CATS:
+                pages[f"categoria-{k}"] = category(k)
+            for p in PRODUCTS:
+                pages[f"producto-{p['slug']}"] = product(p)
+            for slug, txt in pages.items():
+                with open(os.path.join(out, url(slug)), "w", encoding="utf-8") as f:
+                    f.write(txt if var == "a" else to_sub(txt))
+                n += 1
+    CUR["var"], CUR["lang"] = "a", "es"
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(showcase())
     skus = sum(max(1, len(p["colors"])) for p in PRODUCTS)
-    print(n, "pages boutique générées (ES / EN / FR) ·", len(PRODUCTS), "produits ·", skus, "références (SKU)")
+    print(n, "pages boutique générées (2 prototypes × ES / EN / FR) + index.html (présentation) ·", len(PRODUCTS), "produits ·", skus, "références (SKU)")
 
 
 if __name__ == "__main__":
