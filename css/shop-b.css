@@ -1,56 +1,41 @@
-/* PROTOTYPE 2 — même boutique que le prototype 1, avec des détails rouges.
-   Foncé : même vert olive que le prototype 1, rubriques sur blanc cassé. Clair (par défaut) : beige.
-   Les 4 dessins des rubriques sont en traits rouges. Chargé après shop.css, seulement sur les pages du dossier b/. */
+/* PROTOTYPE 2 — même boutique que le prototype 1, avec les rubriques en ROUGE (comme la barre rouge de la V1).
+   Fond inchangé (beige en clair = arrivée, olive en foncé). Rubriques : fond rouge, dessins et textes blancs.
+   Chargé après shop.css, seulement sur les pages du dossier b/. */
 
-/* foncé : même olive que le prototype 1 */
-:root[data-variant="b"] {
-  --tile: #ece5d3; --tile-ink: #3e4939; --tile-muted: #75715f; --btn: #c10e2f; --btn-ink: #fff; --art-op: .9;
-}
-/* clair (arrivée) : beige, rubriques blanc cassé plus clair */
-:root[data-variant="b"][data-theme="light"] {
-  --tile: #f4efe3; --tile-ink: #3e4939; --tile-muted: #75715f; --btn: #c10e2f; --btn-ink: #fff;
-}
+:root[data-variant="b"] { --tile: #c10e2f; --btn: #c10e2f; --btn-ink: #fff; --art-op: .55; }
 
-/* dessins des rubriques : traits rouges */
+/* dessins des rubriques : traits blancs sur le rouge */
 :root[data-variant="b"][data-variant] .art-d, :root[data-variant="b"][data-variant] .art-l, :root[data-variant="b"][data-variant] .art-k { display: none !important; }
-:root[data-variant="b"][data-variant] .art-r { display: block !important; }
+:root[data-variant="b"][data-variant] .art-w { display: block !important; }
 
 /* en-tête : filet rouge, comme leur site */
 [data-variant="b"] .top { border-bottom: 3px solid var(--red); }
 [data-variant="b"] .is-home .top { border-bottom: 0; }
 
-/* accueil : rubriques blanc cassé, noms et flèches rouges */
+/* accueil : rubriques rouges */
 [data-variant="b"] .hub-tag { display: flex; align-items: center; justify-content: center; gap: 10px; }
 [data-variant="b"] .hub-tag::before, [data-variant="b"] .hub-tag::after { content: ""; flex: none; width: 18px; height: 2px; background: var(--red); }
-[data-variant="b"] .tile { box-shadow: inset 0 -3px 0 var(--red); }
-[data-variant="b"] .tile-name { color: var(--red); }
-[data-variant="b"] .tile-name svg { color: var(--red); width: 20px; height: 20px; }
-[data-variant="b"] .tile-sub { color: var(--tile-muted); padding-bottom: 16px; }
-[data-variant="b"] .tile:active { box-shadow: inset 0 0 0 2px var(--red); }
+[data-variant="b"] .tile { box-shadow: 0 10px 22px rgba(120, 8, 28, .22); }
+[data-variant="b"] .tile-img { border-bottom: 1px solid rgba(255, 255, 255, .22); }
+[data-variant="b"] .tile-name { color: #fff; }
+[data-variant="b"] .tile-name svg { color: #fff; width: 20px; height: 20px; }
+[data-variant="b"] .tile-sub { color: rgba(255, 255, 255, .8); padding-bottom: 16px; }
+[data-variant="b"] .tile:active { background: #a51632; }
 
-/* page de catégorie : bandeau blanc cassé, dessin rouge, titre rouge */
-[data-variant="b"] .cat-head { background: var(--tile); border-bottom: 3px solid var(--red); }
-[data-variant="b"] .cat-head h1 { color: var(--red); }
-[data-variant="b"] .cat-head .eyebrow, [data-variant="b"] .cat-sub { color: var(--tile-muted); }
+/* page de catégorie : bandeau rouge, dessin et titre blancs */
+[data-variant="b"] .cat-head { background: var(--red); border-bottom: 0; }
+[data-variant="b"] .cat-head h1 { color: #fff; }
+[data-variant="b"] .cat-head .eyebrow, [data-variant="b"] .cat-sub { color: rgba(255, 255, 255, .82); }
 
-/* produits : prix, coloris choisi, petits filets en rouge */
-[data-variant="b"] .item-price, [data-variant="b"] .pd-price { color: var(--red); font-weight: 700; }
-[data-variant="b"] .dots b { color: var(--red); }
+/* petits détails rouges */
+[data-variant="b"] .item-price, [data-variant="b"] .pd-price { font-weight: 700; }
+[data-variant="b"][data-theme="light"] .item-price, [data-variant="b"][data-theme="light"] .pd-price,
+[data-variant="b"][data-theme="light"] .dots b, [data-variant="b"][data-theme="light"] .pick-label strong,
+[data-variant="b"][data-theme="light"] .pd-head .eyebrow, [data-variant="b"][data-theme="light"] .sum-total strong { color: var(--red); }
 [data-variant="b"] .sw.is-on { box-shadow: inset 0 0 0 2px var(--red); }
-[data-variant="b"] .pick-label strong { color: var(--red); }
 [data-variant="b"] .note { border-left-color: var(--red); }
 [data-variant="b"] .sec-t::before { content: ""; width: 14px; height: 2px; background: var(--red); }
-[data-variant="b"] .pd-head .eyebrow { color: var(--red); }
-
-/* panier */
 [data-variant="b"] .sum-total { border-top-color: var(--red); }
-[data-variant="b"] .sum-total strong { color: var(--red); }
-
-/* pied de page : langue et thème actifs en rouge */
 [data-variant="b"] .foot { border-top: 3px solid var(--red); }
 [data-variant="b"] .seg [aria-current="true"], [data-variant="b"] .seg [aria-pressed="true"] { background: var(--red); color: #fff; }
 [data-variant="b"] .toast { box-shadow: inset 0 -3px 0 var(--red), 0 8px 24px rgba(0, 0, 0, .3); }
-/* sur le vert du thème foncé, rouge un peu plus vif pour rester lisible */
-:root[data-variant="b"]:not([data-theme="light"]) .item-price, :root[data-variant="b"]:not([data-theme="light"]) .pd-price,
-:root[data-variant="b"]:not([data-theme="light"]) .dots b, :root[data-variant="b"]:not([data-theme="light"]) .pick-label strong,
-:root[data-variant="b"]:not([data-theme="light"]) .pd-head .eyebrow, :root[data-variant="b"]:not([data-theme="light"]) .sum-total strong { color: #ff5468; }

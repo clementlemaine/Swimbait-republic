@@ -306,7 +306,7 @@ def art(img):
     return (f'<img class="art art-d" src="{img}" alt="" width="500" height="335">'
             f'<img class="art art-l" src="{light}" alt="" width="500" height="335">'
             f'<img class="art art-k" src="{img.replace(".webp", "-khaki.webp")}" alt="" width="500" height="335">'
-            f'<img class="art art-r" src="{img.replace(".webp", "-red.webp")}" alt="" width="500" height="335">')
+            f'<img class="art art-w" src="{img.replace(".webp", "-white.webp")}" alt="" width="500" height="335">')
 
 
 def home():
@@ -317,7 +317,7 @@ def home():
     body = f"""
 <section class="hub">
   <img class="hub-logo" src="img/brand/logo.png" alt="Swimbait Republic" width="230" height="57">
-  <p class="hub-tag">{t(B.U['tagline'])}</p>
+  <p class="hub-tag">{t(L('Swimbait Republic official website', 'Site officiel Swimbait Republic', 'Web oficial de Swimbait Republic'))}</p>
   <nav class="tiles" aria-label="{t(UI['category'])}">{tiles}</nav>
 </section>"""
     return page("inicio", f"Swimbait Republic — {t(UI['shop'])}", body, cls="is-home", splash=True)
@@ -412,9 +412,9 @@ def showcase():
     phones = "".join(f"""<figure class="sc-col">
   <figcaption><b>Prototipo {n}</b><span>{d}</span></figcaption>
   <div class="sc-phone"><iframe src="{src}" title="Prototipo {n}" loading="eager"></iframe></div>
-</figure>""" for n, src, d in [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Detalles en rojo")])
+</figure>""" for n, src, d in [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Categorías en rojo")])
     links = "".join(f'<a class="sc-btn" href="{src}"><b>Prototipo {n}</b><span>{d}</span></a>' for n, src, d in
-                    [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Detalles en rojo")])
+                    [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Categorías en rojo")])
     return f"""<!doctype html>
 <html lang="es">
 <head>
