@@ -1,0 +1,57 @@
+/* PROTOTYPE 3 (ancienne version du prototype 2, 2026-12-08) — même boutique que le prototype 1, avec des détails rouges.
+   Foncé : même vert olive que le prototype 1, rubriques sur blanc cassé. Clair (par défaut) : beige.
+   Les 4 dessins des rubriques sont en traits rouges. Chargé après shop.css, seulement sur les pages du dossier c/. */
+
+/* foncé : même olive que le prototype 1 */
+:root[data-variant="c"] {
+  --tile: #ece5d3; --tile-ink: #3e4939; --tile-muted: #75715f; --btn: #c10e2f; --btn-ink: #fff; --art-op: .9;
+}
+/* clair (arrivée) : beige, rubriques blanc cassé plus clair */
+:root[data-variant="c"][data-theme="light"] {
+  --tile: #f4efe3; --tile-ink: #3e4939; --tile-muted: #75715f; --btn: #c10e2f; --btn-ink: #fff;
+}
+
+/* dessins des rubriques : traits rouges */
+:root[data-variant="c"][data-variant] .art-d, :root[data-variant="c"][data-variant] .art-l, :root[data-variant="c"][data-variant] .art-k { display: none !important; }
+:root[data-variant="c"][data-variant] .art-r { display: block !important; }
+
+/* en-tête : filet rouge, comme leur site */
+[data-variant="c"] .top { border-bottom: 3px solid var(--red); }
+[data-variant="c"] .is-home .top { border-bottom: 0; }
+
+/* accueil : rubriques blanc cassé, noms et flèches rouges */
+[data-variant="c"] .hub-tag { display: flex; align-items: center; justify-content: center; gap: 10px; }
+[data-variant="c"] .hub-tag::before, [data-variant="c"] .hub-tag::after { content: ""; flex: none; width: 18px; height: 2px; background: var(--red); }
+[data-variant="c"] .tile { box-shadow: inset 0 -3px 0 var(--red); }
+[data-variant="c"] .tile-name { color: var(--red); }
+[data-variant="c"] .tile-name svg { color: var(--red); width: 20px; height: 20px; }
+[data-variant="c"] .tile-sub { color: var(--tile-muted); padding-bottom: 16px; }
+[data-variant="c"] .tile:active { box-shadow: inset 0 0 0 2px var(--red); }
+
+/* page de catégorie : bandeau blanc cassé, dessin rouge, titre rouge */
+[data-variant="c"] .cat-head { background: var(--tile); border-bottom: 3px solid var(--red); }
+[data-variant="c"] .cat-head h1 { color: var(--red); }
+[data-variant="c"] .cat-head .eyebrow, [data-variant="c"] .cat-sub { color: var(--tile-muted); }
+
+/* produits : prix, coloris choisi, petits filets en rouge */
+[data-variant="c"] .item-price, [data-variant="c"] .pd-price { color: var(--red); font-weight: 700; }
+[data-variant="c"] .dots b { color: var(--red); }
+[data-variant="c"] .sw.is-on { box-shadow: inset 0 0 0 2px var(--red); }
+[data-variant="c"] .pick-label strong { color: var(--red); }
+[data-variant="c"] .note { border-left-color: var(--red); }
+[data-variant="c"] .sec-t::before { content: ""; width: 14px; height: 2px; background: var(--red); }
+[data-variant="c"] .pd-head .eyebrow { color: var(--red); }
+
+/* panier */
+[data-variant="c"] .sum-total { border-top-color: var(--red); }
+[data-variant="c"] .sum-total strong { color: var(--red); }
+
+/* pied de page : langue et thème actifs en rouge */
+[data-variant="c"] .foot { border-top: 3px solid var(--red); }
+[data-variant="c"] .seg [aria-current="true"], [data-variant="c"] .seg [aria-pressed="true"] { background: var(--red); color: #fff; }
+[data-variant="c"] .toast { box-shadow: inset 0 -3px 0 var(--red), 0 8px 24px rgba(0, 0, 0, .3); }
+/* sur le vert du thème foncé, rouge un peu plus vif pour rester lisible */
+:root[data-variant="c"]:not([data-theme="light"]) .item-price, :root[data-variant="c"]:not([data-theme="light"]) .pd-price,
+:root[data-variant="c"]:not([data-theme="light"]) .dots b, :root[data-variant="c"]:not([data-theme="light"]) .pick-label strong,
+:root[data-variant="c"]:not([data-theme="light"]) .pd-head .eyebrow, :root[data-variant="c"]:not([data-theme="light"]) .sum-total strong { color: #ff5468; }
+:root[data-variant="c"][data-variant] .art-w { display: none !important; }

@@ -203,8 +203,8 @@ def page(slug, title, body, back=None, cls="", splash=False):
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(slug, l)}">' for l in LANGS)
     js = e(json.dumps({k: t(v) for k, v in JS_UI.items()}, ensure_ascii=False))
     sfx = "" if CUR["var"] == "a" else "-" + CUR["var"]
-    default_theme = "light" if CUR["var"] == "b" else ""  # prototype 2 : arrive en clair
-    extra_css = f'<link rel="stylesheet" href="css/shop-b.css?v={V}">\n' if CUR["var"] == "b" else ""
+    default_theme = "light" if CUR["var"] in ("b", "c") else ""  # prototypes 2 et 3 : arrivent en clair
+    extra_css = f'<link rel="stylesheet" href="css/shop-{CUR["var"]}.css?v={V}">\n' if CUR["var"] != "a" else ""
     return f"""<!doctype html>
 <html lang="{lang}" data-variant="{CUR['var']}">
 <head>
@@ -306,7 +306,8 @@ def art(img):
     return (f'<img class="art art-d" src="{img}" alt="" width="500" height="335">'
             f'<img class="art art-l" src="{light}" alt="" width="500" height="335">'
             f'<img class="art art-k" src="{img.replace(".webp", "-khaki.webp")}" alt="" width="500" height="335">'
-            f'<img class="art art-w" src="{img.replace(".webp", "-white.webp")}" alt="" width="500" height="335">')
+            f'<img class="art art-w" src="{img.replace(".webp", "-white.webp")}" alt="" width="500" height="335">'
+            f'<img class="art art-r" src="{img.replace(".webp", "-red.webp")}" alt="" width="500" height="335">')
 
 
 def home():
@@ -407,14 +408,18 @@ def to_sub(page):
     return re.sub(r"""(["'(,\s])((?:img|css|js)/)""", r"\1../\2", page)
 
 
+PROTOS = [(1, "inicio.html", "Sobrio · tonos verdes"), (2, "b/inicio.html", "Categorías en rojo"),
+          (3, "c/inicio.html", "Detalles en rojo")]
+
+
 def showcase():
     """Page d'accueil du lien : les 2 prototypes côte à côte dans 2 iPhones (boutons sur téléphone)."""
     phones = "".join(f"""<figure class="sc-col">
   <figcaption><b>Prototipo {n}</b><span>{d}</span></figcaption>
   <div class="sc-phone"><iframe src="{src}?v={V}" title="Prototipo {n}" loading="eager"></iframe></div>
-</figure>""" for n, src, d in [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Categorías en rojo")])
+</figure>""" for n, src, d in PROTOS)
     links = "".join(f'<a class="sc-btn" href="{src}?v={V}"><b>Prototipo {n}</b><span>{d}</span></a>' for n, src, d in
-                    [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Categorías en rojo")])
+                    PROTOS)
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -432,7 +437,7 @@ def showcase():
 <body>
 <header class="sc-head">
   <img src="img/brand/logo.png" alt="Swimbait Republic" width="150" height="37">
-  <p>Tienda móvil · 2 prototipos · navega dentro de cada teléfono</p>
+  <p>Tienda móvil · 3 prototipos · navega dentro de cada teléfono</p>
 </header>
 <main class="sc-phones">{phones}</main>
 <nav class="sc-links">{links}</nav>
@@ -443,7 +448,7 @@ def showcase():
 
 def main():
     n = 0
-    for var in ["a", "b"]:
+    for var in ["a", "b", "c"]:
         CUR["var"] = var
         out = ROOT if var == "a" else os.path.join(ROOT, var)
         os.makedirs(out, exist_ok=True)
@@ -462,7 +467,7 @@ def main():
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(showcase())
     skus = sum(max(1, len(p["colors"])) for p in PRODUCTS)
-    print(n, "pages boutique générées (2 prototypes × ES / EN / FR) + index.html (présentation) ·", len(PRODUCTS), "produits ·", skus, "références (SKU)")
+    print(n, "pages boutique générées (3 prototypes × ES / EN / FR) + index.html (présentation) ·", len(PRODUCTS), "produits ·", skus, "références (SKU)")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ body { margin: 0; color: #eceadf; font: 400 15px/1.5 "Barlow", system-ui, sans-s
 .sc-head img { width: 150px; height: auto; }
 .sc-head p { margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--khaki); }
 
-.sc-phones { display: flex; justify-content: center; gap: 70px; padding: 16px 16px 30px; }
+.sc-phones { display: flex; justify-content: center; gap: 36px; padding: 16px 16px 30px; }
 .sc-col { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .sc-col figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .sc-col figcaption b { font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #fff; }
@@ -22,13 +22,15 @@ body { margin: 0; color: #eceadf; font: 400 15px/1.5 "Barlow", system-ui, sans-s
 /* (transform plutôt que zoom : Safari applique le zoom deux fois au contenu d'une iframe) */
 .sc-col { --s: 1; }
 .sc-phone { transform: scale(var(--s)); transform-origin: top center; margin-bottom: calc(868px * (var(--s) - 1)); }
-@media (max-height: 1080px) { .sc-col { --s: .86; } }
-@media (max-height: 940px) { .sc-col { --s: .76; } }
-@media (max-height: 820px) { .sc-col { --s: .66; } }
+/* 3 téléphones : on réduit selon la hauteur ET la largeur de l'écran (largeur de colonne = 414 × échelle) */
+.sc-col { width: calc(414px * var(--s)); }
+@media (max-height: 1080px), (max-width: 1500px) { .sc-col { --s: .86; } }
+@media (max-height: 940px), (max-width: 1340px) { .sc-col { --s: .76; } }
+@media (max-height: 820px), (max-width: 1220px) { .sc-col { --s: .66; } }
 
 /* sur téléphone : pas de cadre, 2 gros boutons */
 .sc-links { display: none; }
-@media (max-width: 980px) {
+@media (max-width: 1060px) {
   .sc-phones { display: none; }
   .sc-links { display: grid; gap: 14px; padding: 24px 16px 40px; max-width: 480px; margin: 0 auto; }
   .sc-btn { display: flex; flex-direction: column; gap: 4px; padding: 22px 20px; border-radius: 16px; background: var(--olive); color: #fff; text-decoration: none;
