@@ -14,7 +14,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "20261208-1022"  # numéro de version des fichiers css/js (mis à jour par maj.sh)
+V = "20261208-1024"  # numéro de version des fichiers css/js (mis à jour par maj.sh)
 LANGS = ["es", "en", "fr"]          # l'espagnol est la langue par défaut (pages sans suffixe)
 DEFAULT = "es"
 CUR = {"lang": DEFAULT}

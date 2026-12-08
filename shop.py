@@ -411,9 +411,9 @@ def showcase():
     """Page d'accueil du lien : les 2 prototypes côte à côte dans 2 iPhones (boutons sur téléphone)."""
     phones = "".join(f"""<figure class="sc-col">
   <figcaption><b>Prototipo {n}</b><span>{d}</span></figcaption>
-  <div class="sc-phone"><iframe src="{src}" title="Prototipo {n}" loading="eager"></iframe></div>
+  <div class="sc-phone"><iframe src="{src}?v={V}" title="Prototipo {n}" loading="eager"></iframe></div>
 </figure>""" for n, src, d in [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Categorías en rojo")])
-    links = "".join(f'<a class="sc-btn" href="{src}"><b>Prototipo {n}</b><span>{d}</span></a>' for n, src, d in
+    links = "".join(f'<a class="sc-btn" href="{src}?v={V}"><b>Prototipo {n}</b><span>{d}</span></a>' for n, src, d in
                     [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Categorías en rojo")])
     return f"""<!doctype html>
 <html lang="es">
