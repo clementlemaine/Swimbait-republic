@@ -203,6 +203,7 @@ def page(slug, title, body, back=None, cls="", splash=False):
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(slug, l)}">' for l in LANGS)
     js = e(json.dumps({k: t(v) for k, v in JS_UI.items()}, ensure_ascii=False))
     sfx = "" if CUR["var"] == "a" else "-" + CUR["var"]
+    default_theme = "light" if CUR["var"] == "b" else ""  # prototype 2 : arrive en clair
     extra_css = f'<link rel="stylesheet" href="css/shop-b.css?v={V}">\n' if CUR["var"] == "b" else ""
     return f"""<!doctype html>
 <html lang="{lang}" data-variant="{CUR['var']}">
@@ -219,7 +220,7 @@ def page(slug, title, body, back=None, cls="", splash=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Black+Ops+One&display=swap">
 <link rel="stylesheet" href="css/shop.css?v={V}">
-{extra_css}<script>(function(d){{if(window.top!==window.self)d.classList.add('in-frame');try{{if(sessionStorage.getItem('sr-splash{sfx}'))d.classList.add('no-splash');var m=localStorage.getItem('sr-theme{sfx}');if(m)d.setAttribute('data-theme',m)}}catch(e){{}}}})(document.documentElement)</script>
+{extra_css}<script>(function(d){{if(window.top!==window.self)d.classList.add('in-frame');if('{default_theme}')d.setAttribute('data-theme','{default_theme}');try{{if(sessionStorage.getItem('sr-splash{sfx}'))d.classList.add('no-splash');var m=localStorage.getItem('sr-theme{sfx}')||'{default_theme}';if(m)d.setAttribute('data-theme',m)}}catch(e){{}}}})(document.documentElement)</script>
 </head>
 <body class="{cls}" data-store="{sfx}" data-ui="{js}" data-cart-url="{url('carrito')}">
 <div class="phone">
@@ -304,7 +305,8 @@ def art(img):
     light = img.replace(".webp", "-light.webp")
     return (f'<img class="art art-d" src="{img}" alt="" width="500" height="335">'
             f'<img class="art art-l" src="{light}" alt="" width="500" height="335">'
-            f'<img class="art art-k" src="{img.replace(".webp", "-khaki.webp")}" alt="" width="500" height="335">')
+            f'<img class="art art-k" src="{img.replace(".webp", "-khaki.webp")}" alt="" width="500" height="335">'
+            f'<img class="art art-r" src="{img.replace(".webp", "-red.webp")}" alt="" width="500" height="335">')
 
 
 def home():
@@ -410,9 +412,9 @@ def showcase():
     phones = "".join(f"""<figure class="sc-col">
   <figcaption><b>Prototipo {n}</b><span>{d}</span></figcaption>
   <div class="sc-phone"><iframe src="{src}" title="Prototipo {n}" loading="eager"></iframe></div>
-</figure>""" for n, src, d in [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Más contraste · detalles rojos y verdes")])
+</figure>""" for n, src, d in [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Detalles en rojo")])
     links = "".join(f'<a class="sc-btn" href="{src}"><b>Prototipo {n}</b><span>{d}</span></a>' for n, src, d in
-                    [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Más contraste · detalles rojos y verdes")])
+                    [(1, "inicio.html", "Sobrio · tonos suaves"), (2, "b/inicio.html", "Detalles en rojo")])
     return f"""<!doctype html>
 <html lang="es">
 <head>

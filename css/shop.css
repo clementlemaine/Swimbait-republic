@@ -215,7 +215,7 @@ main { flex: 1; }
 .item-row { align-items: center; }
 
 /* 3e version des dessins (traits kaki) : seulement pour le prototype 2 */
-.art-k { display: none !important; }
+.art-k, .art-r { display: none !important; }
 
 /* affiché dans un iPhone de la page de présentation (iframe) : barre d'état, île, barre du bas */
 html.in-frame { scrollbar-width: none; }
