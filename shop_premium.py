@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Boutique mobile — série « premium » (demande de Clément après le retour de Xin, 2026-12-10).
 
-Xin veut un site « minimal, clean, premium ». La série minimal (shop_min.py) n'était pas assez premium.
-Ici : produit détouré mis en scène (pas de grosses photos d'ambiance), finitions soignées, très simple.
+Xin veut un site « minimal, clean, premium ». Consignes de Clément :
+  - AUCUNE photo de produit (ni leurre, ni queue…) : la couleur casse le premium ;
+  - à la place, LEURS DESSINS de rubriques (img/brand/cat-*-white.webp, traits blancs sur transparent),
+    teintés en CSS selon la finition (argent gravé / verre / argent sur noir) ;
+  - page la plus courte possible : l'accueil tient sur un écran.
 
-    p1/   Plata    — argent brossé, bordures métalliques, reflet sous le leurre
-    p2/   Cristal  — « liquid glass » (verre dépoli façon iOS) sur fond de couleurs douces
-    p3/   Negro    — noir « instrument de précision » (esprit Leica / Porsche Design), leurres éclairés, point rouge
-  index.html = page de présentation (3 iPhones). Anciennes séries : prototipos-anteriores.html (V2 1-3), m1/ m2/ m3/.
-Inspirations regardées : apple.com (iPhone, boutique), leica-camera.com, bang-olufsen.com.
+    p1/   Plata    — plaques d'argent brossé, dessins gravés en blanc, bordures métalliques
+    p2/   Cristal  — « liquid glass » : dessins en verre sur fond de couleurs douces floutées
+    p3/   Negro    — noir précision (esprit Leica / Porsche Design), dessins argent, point rouge
+  Parcours : accueil (4 rubriques) → rubrique (liste) → fiche (dessin, prix, pastilles de coloris) → panier.
+  index.html = page de présentation (3 iPhones). Anciennes séries : prototipos-anteriores.html, prototipos-minimal.html.
 
     python3 shop_premium.py
 """
@@ -19,7 +22,7 @@ import os
 import build as B
 import shop as S
 from build import L
-from shop import t, url, UI, JS_UI, PRODUCTS, CATS, price, colours_n, meta, dot
+from shop import t, url, UI, JS_UI, PRODUCTS, CATS, CAT_OF, price, colours_n, meta, dot
 
 ROOT = S.ROOT
 V = B.V
@@ -27,27 +30,28 @@ e = html.escape
 LANGS = S.LANGS
 
 VARIANTS = {
-    "p1": dict(name="Plata", desc="Argent brossé, finitions métalliques", logo="img/brand/logo-dark.png", theme="#e9ebee",
+    "p1": dict(name="Plata", logo="img/brand/logo-dark.png", theme="#e9ebee",
                fonts="family=Manrope:wght@300;400;500;600;700"),
-    "p2": dict(name="Cristal", desc="Liquid glass, style iOS", logo="img/brand/logo-dark.png", theme="#eef1f3",
+    "p2": dict(name="Cristal", logo="img/brand/logo-dark.png", theme="#eef1f3",
                fonts="family=Inter:wght@400;500;600;700"),
-    "p3": dict(name="Negro", desc="Noir précision, leurres en lumière", logo="img/brand/logo.png", theme="#000000",
+    "p3": dict(name="Negro", logo="img/brand/logo.png", theme="#000000",
                fonts="family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500"),
 }
+SC_DESC = {"p1": "Plata cepillada · dibujos grabados", "p2": "Liquid glass · dibujos de cristal", "p3": "Negro precisión · dibujos en plata"}
 CUR = {"var": "p1"}
-# Coloris de la gamme en tête d'accueil, assorti à chaque finition (existe dans les 3 tailles) :
-# Plata → Supernatural V2 (chromé) · Cristal → Halley (corps transparent) · Negro → EO Trout
-RANGE_COLOR = {"p1": "Supernatural V2", "p2": "Halley", "p3": "EO Trout"}
 
-
-def range_img(p):
-    return next(src for _, n, src in p["colors"] if n == RANGE_COLOR[CUR["var"]])
-
-BUY = L("Buy", "Acheter", "Comprar")
-RANGE_SUB = L("Three sizes.", "Trois tailles.", "Tres tamaños.")
 DETAILS = L("Details", "Détails", "Detalles")
-ALSO = L("Accessories, rod & apparel", "Accessoires, canne & textile", "Accesorios, caña y ropa")
-GEAR = L("Gear", "Équipement", "Equipo")
+SHOP_T = L("Shop", "Boutique", "Tienda")
+TAG = L("Swimbait Republic official website", "Site officiel Swimbait Republic", "Web oficial de Swimbait Republic")
+
+
+def art_src(cat):
+    return "img/brand/" + os.path.basename(CAT_OF[cat][2]).replace(".webp", "-white.webp")
+
+
+def art(cat, cls=""):
+    """Le dessin de la rubrique : un masque (traits) rempli par la matière de la finition (CSS)."""
+    return f'<span class="art {cls}"><span class="art-in"><span class="art-l" style="-webkit-mask-image:url(../{art_src(cat)});mask-image:url(../{art_src(cat)})"></span></span></span>'
 
 
 def page(slug, title, body, back=None, cls=""):
@@ -94,7 +98,6 @@ def page(slug, title, body, back=None, cls=""):
 {body}
 </main>
 <footer class="foot">
-  <img class="foot-logo" src="../{cfg['logo']}" alt="" width="104" height="26">
   <nav class="foot-lang" aria-label="{t(UI['lang'])}">{langs}</nav>
   <p class="foot-social">{social}</p>
   <p class="foot-c">© Swimbait Republic</p>
@@ -109,69 +112,44 @@ def page(slug, title, body, back=None, cls=""):
 """
 
 
-def dots(p, n=5):
-    """Pastilles des coloris (2 teintes calculées sur la vraie photo), réparties sur la gamme, + « +N »."""
-    if not p["colors"]:
-        return ""
-    idx = sorted({round(i * (len(p["colors"]) - 1) / (n - 1)) for i in range(n)})
-    d = "".join(f'<i style="--a:{a};--b:{b}"></i>' for i in idx for a, b in [dot(p["colors"][i][2])])
-    rest = len(p["colors"]) - len(idx)
-    return f'<span class="dots">{d}{f"<b>+{rest}</b>" if rest > 0 else ""}</span>'
-
-
-def card(p, big):
-    photo = not p["colors"] and not p["wide"]
-    stage = f'<span class="stage{" is-photo" if photo else ""}"><img src="../{p["img"]}" alt="" loading="lazy"></span>'
-    if big:
-        return f"""<a class="card card-big" href="{url('producto-' + p['slug'])}">
-  {stage}
-  {dots(p)}
-  <span class="card-kick">{e(t(p['kicker']))}</span>
-  <span class="card-name">{e(p['name'])}</span>
-  <span class="card-meta">{e(meta(p))}</span>
-  <span class="card-foot"><span class="card-price">{price(p['slug'])}</span><span class="pill">{t(BUY)}</span></span>
-</a>"""
-    return f"""<a class="card" href="{url('producto-' + p['slug'])}">
-  {stage}
-  <span class="card-name">{e(p['name'])}</span>
-  <span class="card-meta">{e(t(p['kicker']))}</span>
-  <span class="card-price">{price(p['slug'])}</span>
-</a>"""
-
-
 def home():
-    glides = [p for p in PRODUCTS if p["cat"] == "swimbaits"]
-    others = [p for p in PRODUCTS if p["cat"] != "swimbaits"]
-    rng = "".join(
-        f'<a class="range-row" href="{url("producto-" + p["slug"])}" style="--s:{int(p["name"].split()[-1]) / 236:.3f}">'
-        f'<img src="../{range_img(p)}" alt="{e(p["name"])} — {RANGE_COLOR[CUR["var"]]}"><span>{p["name"].split()[-1]}</span></a>'
-        for p in glides)
+    tiles = "".join(
+        f'<a class="tile" href="{url("categoria-" + k)}">{art(k)}'
+        f'<span class="tile-name">{t(n)}</span><span class="tile-sub">{e(sub)}</span></a>'
+        for k, n, sub, _ in CATS)
     body = f"""
-<section class="hero">
-  <p class="eyebrow">Swimbait Republic</p>
-  <h1 class="hero-t">Glideway</h1>
-  <p class="hero-sub">{t(RANGE_SUB)}</p>
-  <div class="range">{rng}</div>
-</section>
-<section class="sec">
-  <h2 class="sec-t">{t(B.U['swimbaits'])}<span>Glideway 126 · 176 · 236</span></h2>
-  <div class="cards">{"".join(card(p, True) for p in glides)}</div>
-</section>
-<section class="sec" id="more">
-  <h2 class="sec-t">{t(GEAR)}<span>{t(ALSO)}</span></h2>
-  <div class="cards cards-2">{"".join(card(p, False) for p in others)}</div>
-</section>
-<p class="proto">{t(UI['proto'])}</p>"""
+<section class="home">
+  <p class="eyebrow">{t(TAG)}</p>
+  <h1 class="home-t">{t(SHOP_T)}</h1>
+  <nav class="tiles" aria-label="{t(UI['category'])}">{tiles}</nav>
+</section>"""
     return page("inicio", f"Swimbait Republic — {t(UI['shop'])}", body, cls="is-home")
 
 
+def category(k):
+    n, sub, _ = CAT_OF[k]
+    rows = "".join(
+        f'<a class="row" href="{url("producto-" + p["slug"])}"><span class="row-txt"><b>{e(p["name"])}</b><small>{e(meta(p))}</small></span>'
+        f'<span class="row-price">{price(p["slug"])}</span>{S.ARROW}</a>'
+        for p in PRODUCTS if p["cat"] == k)
+    body = f"""
+<section class="cat">
+  {art(k, "art-hero")}
+  <p class="eyebrow">{t(UI['category'])}</p>
+  <h1 class="cat-t">{t(n)}</h1>
+  <div class="rows">{rows}</div>
+</section>"""
+    return page(f"categoria-{k}", f"{t(n)} — Swimbait Republic", body, back=url("inicio"), cls="is-cat")
+
+
 def product(p):
+    img = "../" + art_src(p["cat"])  # image gardée pour le panier (le dessin, jamais la photo)
     colors = ""
     if p["colors"]:
         sw = "".join(
-            f'<button type="button" class="sw{" is-on" if i == p["start"] else ""}" data-color="{e(n)}" data-img="../{src}" aria-pressed="{str(i == p["start"]).lower()}" aria-label="{e(n)}">'
-            f'<img src="../{src}" alt="" loading="lazy"></button>'
-            for i, (c, n, src) in enumerate(p["colors"]))
+            f'<button type="button" class="sw{" is-on" if i == p["start"] else ""}" data-color="{e(n)}" data-img="{img}" aria-pressed="{str(i == p["start"]).lower()}" aria-label="{e(n)}" title="{e(n)}">'
+            f'<i style="--a:{a};--b:{b}"></i></button>'
+            for i, (c, n, src) in enumerate(p["colors"]) for a, b in [dot(src)])
         cur = p["colors"][p["start"]][1]
         colors = f"""<div class="pick">
   <p class="pick-label"><span>{t(UI['colour'])}</span> <strong data-color-name>{e(cur)}</strong> <em>{colours_n(len(p['colors']))}</em></p>
@@ -180,30 +158,25 @@ def product(p):
     specs = "".join(f"<div><dt>{e(t(a))}</dt><dd>{e(t(b))}</dd></div>" for a, b in p["specs"])
     desc = "".join(f"<p>{e(t(x))}</p>" for x in p["desc"])
     note = f'<p class="note">{e(t(p["note"]))}</p>' if p.get("note") else ""
-    start_img = p["colors"][p["start"]][2] if p["colors"] else p["img"]
     data = json.dumps({"id": p["slug"], "name": p["name"], "price": S.PRICES.get(p["slug"])})
-    photo = " is-photo" if not p["colors"] and not p["wide"] else ""
     body = f"""
 <div class="pd" data-product='{e(data)}'>
-  <div class="pd-stage stage{photo}"><img src="../{start_img}" alt="{e(p['name'])}" data-main></div>
+  <img src="{img}" alt="" data-main hidden>
+  {art(p["cat"], "art-hero")}
   <div class="pd-head">
     <p class="eyebrow">{e(t(p['kicker']))}</p>
     <h1>{e(p['name'])}</h1>
     <p class="pd-price">{price(p['slug'])} <small>{t(UI['price_tbd'])}</small></p>
   </div>
   {colors}
-  <section class="panel">
-    <h2 class="panel-t">{t(DETAILS)}</h2>
-    <div class="pd-desc">{desc}{note}</div>
-    <dl class="specs">{specs}</dl>
-  </section>
+  <dl class="specs">{specs}</dl>
+  <details class="more"><summary>{t(DETAILS)}</summary><div class="pd-desc">{desc}{note}</div></details>
 </div>
 <div class="buybar">
   <div class="qty"><button type="button" data-q="-1" aria-label="{t(JS_UI['less'])}">−</button><output data-qty>1</output><button type="button" data-q="1" aria-label="{t(JS_UI['more'])}">+</button></div>
   <button type="button" class="btn" data-add>{t(UI['add'])}</button>
 </div>"""
-    back = url("inicio") + ("" if p["cat"] == "swimbaits" else "#more")
-    return page(f"producto-{p['slug']}", f"{p['name']} — Swimbait Republic", body, back=back, cls="is-product")
+    return page(f"producto-{p['slug']}", f"{p['name']} — Swimbait Republic", body, back=url("categoria-" + p["cat"]), cls="is-product")
 
 
 def cart():
@@ -233,9 +206,6 @@ def cart():
   </div>
 </div>"""
     return page("carrito", f"{t(UI['cart'])} — Swimbait Republic", body, back=url("inicio"), cls="is-cart")
-
-
-SC_DESC = {"p1": "Plata cepillada · acabados metálicos", "p2": "Liquid glass · estilo iOS", "p3": "Negro precisión · señuelos en luz"}
 
 
 def showcase():
@@ -276,9 +246,14 @@ def main():
         CUR["var"] = var
         out = os.path.join(ROOT, var)
         os.makedirs(out, exist_ok=True)
+        for f in os.listdir(out):  # repart de zéro (anciennes pages)
+            if f.endswith(".html"):
+                os.remove(os.path.join(out, f))
         for lang in LANGS:
             S.CUR["lang"] = lang
             pages = {"inicio": home(), "carrito": cart()}
+            for k, *_ in CATS:
+                pages[f"categoria-{k}"] = category(k)
             for p in PRODUCTS:
                 pages[f"producto-{p['slug']}"] = product(p)
             for slug, txt in pages.items():
