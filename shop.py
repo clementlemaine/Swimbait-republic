@@ -464,10 +464,10 @@ def main():
                     f.write(txt if var == "a" else to_sub(txt))
                 n += 1
     CUR["var"], CUR["lang"] = "a", "es"
-    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "prototipos-anteriores.html"), "w", encoding="utf-8") as f:  # remplacé par shop_min.py (2026-12-10)
         f.write(showcase())
     skus = sum(max(1, len(p["colors"])) for p in PRODUCTS)
-    print(n, "pages boutique générées (3 prototypes × ES / EN / FR) + index.html (présentation) ·", len(PRODUCTS), "produits ·", skus, "références (SKU)")
+    print(n, "pages boutique générées (3 prototypes × ES / EN / FR) + prototipos-anteriores.html (présentation) ·", len(PRODUCTS), "produits ·", skus, "références (SKU)")
 
 
 if __name__ == "__main__":
