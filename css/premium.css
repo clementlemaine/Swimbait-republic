@@ -191,47 +191,48 @@ main { flex: 1; position: relative; z-index: 1; }
 /* ============================================================ P2 — CRISTAL : liquid glass, dessins en verre */
 [data-variant="p2"] {
   --f-d: -apple-system, "SF Pro Display", "Inter", system-ui, sans-serif; --f-b: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
-  --bg: #eef1f3; --ink: #0b0d10; --text: #2a2e34; --muted: #5f646d; --line: rgba(11, 13, 16, .08); --ghost: rgba(11, 13, 16, .3);
-  --card: rgba(255, 255, 255, .3); --rad: 28px; --plate-r: 23px;
-  --plate: linear-gradient(160deg, rgba(120, 150, 190, .16), rgba(255, 255, 255, .04));
-  --art-fill: #ffffff;
-  --art-fx: drop-shadow(0 1px 1px rgba(15, 35, 70, .55)) drop-shadow(0 5px 12px rgba(15, 35, 70, .28));
-  --btn: rgba(12, 14, 18, .86); --btn-ink: #fff; --bar: transparent; --thumb: rgba(20, 30, 45, .45);
-  --glass: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .3), inset 1px 0 0 rgba(255, 255, 255, .5), inset -1px 0 0 rgba(255, 255, 255, .3), 0 10px 30px -8px rgba(30, 40, 60, .2), 0 1px 2px rgba(30, 40, 60, .06);
+  --bg: #2a2c30; --ink: #f5f6f7; --text: #d4d6da; --muted: #9a9ea6; --line: rgba(255, 255, 255, .1); --ghost: rgba(255, 255, 255, .35);
+  --card: rgba(255, 255, 255, .07); --rad: 28px; --plate-r: 23px;
+  --plate: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .015));
+  --art-fill: linear-gradient(170deg, #ffffff 0%, rgba(255, 255, 255, .82) 100%);
+  --art-fx: drop-shadow(0 1px 1px rgba(0, 0, 0, .5)) drop-shadow(0 0 8px rgba(255, 255, 255, .18));
+  --btn: rgba(245, 246, 247, .92); --btn-ink: #16181b; --bar: transparent; --thumb: rgba(255, 255, 255, .08);
+  --toast: rgba(255, 255, 255, .14); --toast-ink: #fff;
+  --glass: inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 -1px 0 rgba(255, 255, 255, .06), inset 1px 0 0 rgba(255, 255, 255, .14), inset -1px 0 0 rgba(255, 255, 255, .08), 0 14px 34px -10px rgba(0, 0, 0, .55), 0 1px 2px rgba(0, 0, 0, .3);
 }
-/* fond : couleurs douces très floutées, qui bougent lentement */
-[data-variant="p2"] .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, #f1f4f6, #e4e9ed); }
-[data-variant="p2"] .bg i { position: absolute; width: 380px; height: 380px; border-radius: 50%; filter: blur(60px); opacity: .7; animation: drift 22s ease-in-out infinite alternate; }
-[data-variant="p2"] .bg i:nth-child(1) { left: -120px; top: 30px; background: #9fd8ff; }
-[data-variant="p2"] .bg i:nth-child(2) { right: -140px; top: 200px; background: #c6b8ff; animation-delay: -6s; }
-[data-variant="p2"] .bg i:nth-child(3) { left: -90px; top: 52%; background: #8ee6d6; animation-delay: -11s; }
-[data-variant="p2"] .bg i:nth-child(4) { right: -120px; bottom: -60px; background: #ffc2d6; animation-delay: -16s; }
+/* fond : gris anthracite, avec des halos gris clairs très flous qui bougent lentement (sans couleur) */
+[data-variant="p2"] .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, #34373c 0%, #26282c 55%, #1e2023 100%); }
+[data-variant="p2"] .bg i { position: absolute; width: 360px; height: 360px; border-radius: 50%; filter: blur(70px); opacity: .55; animation: drift 24s ease-in-out infinite alternate; }
+[data-variant="p2"] .bg i:nth-child(1) { left: -140px; top: 20px; background: #8d939b; }
+[data-variant="p2"] .bg i:nth-child(2) { right: -150px; top: 260px; background: #5d636b; animation-delay: -6s; }
+[data-variant="p2"] .bg i:nth-child(3) { left: -100px; top: 55%; background: #6e747c; animation-delay: -11s; }
+[data-variant="p2"] .bg i:nth-child(4) { right: -120px; bottom: -80px; background: #a3a8af; opacity: .35; animation-delay: -16s; }
 @keyframes drift { to { transform: translate(60px, -50px) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { [data-variant="p2"] .bg i { animation: none; } }
 /* la recette du verre */
 [data-variant="p2"] .tile, [data-variant="p2"] .rows, [data-variant="p2"] .specs, [data-variant="p2"] .more, [data-variant="p2"] .cart-box, [data-variant="p2"] .top-in,
 [data-variant="p2"] .buybar, [data-variant="p2"] .foot-lang, [data-variant="p2"] .art-hero, [data-variant="p2"] .toast, [data-variant="p2"] .sheet-box {
-  background: var(--card); -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, .6); box-shadow: var(--glass); }
+  background: var(--card); -webkit-backdrop-filter: blur(28px) saturate(160%); backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .14); box-shadow: var(--glass); }
 /* reflet spéculaire */
 [data-variant="p2"] .tile::before, [data-variant="p2"] .art-hero::after, [data-variant="p2"] .top-in::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
-  background: linear-gradient(140deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, .22) 100%); }
+  background: linear-gradient(140deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, .06) 100%); }
 [data-variant="p2"] .top-in { position: relative; }
 [data-variant="p2"] .top { padding: calc(var(--st) + 6px) 12px 0; }
 [data-variant="p2"] .top-in { height: 50px; border-radius: 999px; padding: 0 4px; }
-[data-variant="p2"] .home-t, [data-variant="p2"] .cat-t, [data-variant="p2"] .pd-head h1, [data-variant="p2"] .cart h1 { font-weight: 700; letter-spacing: -.04em; }
-[data-variant="p2"] .art { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 1px rgba(255, 255, 255, .3); }
+[data-variant="p2"] .art { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .08); }
 [data-variant="p2"] .art-hero { background: var(--plate); }
-[data-variant="p2"] .btn, [data-variant="p2"] .foot-lang [aria-current="true"] { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 16px -6px rgba(0, 0, 0, .4); }
-[data-variant="p2"] .btn-ghost { background: rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, .7), 0 6px 16px -8px rgba(30, 40, 60, .3); }
-[data-variant="p2"] .sw.is-on { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9), 0 0 0 3px var(--ink); }
+[data-variant="p2"] .btn, [data-variant="p2"] .foot-lang [aria-current="true"] { box-shadow: inset 0 1px 0 #fff, 0 8px 18px -8px rgba(0, 0, 0, .6); }
+[data-variant="p2"] .btn-ghost { background: rgba(255, 255, 255, .08); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 0 0 1px rgba(255, 255, 255, .18); }
+[data-variant="p2"] .sw i { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), inset 0 1px 1px rgba(255, 255, 255, .4); }
+[data-variant="p2"] .sw.is-on { box-shadow: 0 0 0 1.5px #fff; }
 [data-variant="p2"] .buybar { bottom: calc(var(--sb) + 8px); width: calc(100% - 24px); max-width: calc(var(--w) - 24px); padding: 7px; border-radius: 999px; gap: 7px; }
 [data-variant="p2"] .buybar .btn { height: 48px; }
-[data-variant="p2"] .qty { height: 48px; background: rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 #fff; }
-[data-variant="p2"] .toast { bottom: calc(var(--sb) + 84px); background: rgba(255, 255, 255, .62); color: var(--ink); }
-[data-variant="p2"] .sheet { background: rgba(20, 24, 30, .18); }
-[data-variant="p2"] .sheet-box { background: rgba(255, 255, 255, .72); border-radius: 36px; }
+[data-variant="p2"] .qty { height: 48px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2); }
+[data-variant="p2"] .toast { bottom: calc(var(--sb) + 84px); }
+[data-variant="p2"] .sheet { background: rgba(0, 0, 0, .35); }
+[data-variant="p2"] .sheet-box { background: rgba(60, 63, 68, .72); border-radius: 36px; }
 [data-variant="p2"] .is-product .foot, [data-variant="p2"] .is-cart .foot { padding-bottom: calc(120px + var(--sb)); }
 
 

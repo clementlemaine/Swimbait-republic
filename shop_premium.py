@@ -32,12 +32,12 @@ LANGS = S.LANGS
 VARIANTS = {
     "p1": dict(name="Plata", logo="img/brand/logo-dark.png", theme="#e9ebee",
                fonts="family=Manrope:wght@300;400;500;600;700&family=Inter:wght@500;600;700"),
-    "p2": dict(name="Cristal", logo="img/brand/logo-dark.png", theme="#eef1f3",
+    "p2": dict(name="Cristal", logo="img/brand/logo.png", theme="#2a2c30",
                fonts="family=Inter:wght@400;500;600;700"),
     "p3": dict(name="Negro", logo="img/brand/logo.png", theme="#000000",
                fonts="family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@400;500"),
 }
-SC_DESC = {"p1": "Brushed silver · engraved drawings", "p2": "Liquid glass · glass drawings", "p3": "Precision black · silver drawings"}
+SC_DESC = {"p1": "Brushed silver · engraved drawings", "p2": "Liquid glass on graphite grey", "p3": "Precision black · silver drawings"}
 SC_NAME = {"p1": "Silver", "p2": "Glass", "p3": "Black"}
 CUR = {"var": "p1"}
 
