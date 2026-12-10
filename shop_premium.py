@@ -31,18 +31,19 @@ LANGS = S.LANGS
 
 VARIANTS = {
     "p1": dict(name="Plata", logo="img/brand/logo-dark.png", theme="#e9ebee",
-               fonts="family=Manrope:wght@300;400;500;600;700"),
+               fonts="family=Manrope:wght@300;400;500;600;700&family=Inter:wght@500;600;700"),
     "p2": dict(name="Cristal", logo="img/brand/logo-dark.png", theme="#eef1f3",
                fonts="family=Inter:wght@400;500;600;700"),
     "p3": dict(name="Negro", logo="img/brand/logo.png", theme="#000000",
-               fonts="family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500"),
+               fonts="family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@400;500"),
 }
-SC_DESC = {"p1": "Plata cepillada · dibujos grabados", "p2": "Liquid glass · dibujos de cristal", "p3": "Negro precisión · dibujos en plata"}
+SC_DESC = {"p1": "Brushed silver · engraved drawings", "p2": "Liquid glass · glass drawings", "p3": "Precision black · silver drawings"}
+SC_NAME = {"p1": "Silver", "p2": "Glass", "p3": "Black"}
 CUR = {"var": "p1"}
 
 DETAILS = L("Details", "Détails", "Detalles")
 SHOP_T = L("Shop", "Boutique", "Tienda")
-TAG = L("Swimbait Republic official website", "Site officiel Swimbait Republic", "Web oficial de Swimbait Republic")
+TAG = L("The official Swimbait Republic store", "La boutique officielle Swimbait Republic", "La tienda oficial de Swimbait Republic")
 
 
 def art_src(cat):
@@ -119,8 +120,8 @@ def home():
         for k, n, sub, _ in CATS)
     body = f"""
 <section class="home">
-  <p class="eyebrow">{t(TAG)}</p>
   <h1 class="home-t">{t(SHOP_T)}</h1>
+  <p class="home-sub">{t(TAG)}</p>
   <nav class="tiles" aria-label="{t(UI['category'])}">{tiles}</nav>
 </section>"""
     return page("inicio", f"Swimbait Republic — {t(UI['shop'])}", body, cls="is-home")
@@ -210,16 +211,16 @@ def cart():
 
 def showcase():
     cols = "".join(f"""<figure class="sc-col">
-  <figcaption><b>{v['name']}</b><span>{SC_DESC[k]}</span></figcaption>
-  <div class="sc-phone"><iframe src="{k}/inicio.html?v={V}" title="{v['name']}" loading="eager"></iframe></div>
+  <figcaption><b>{SC_NAME[k]}</b><span>{SC_DESC[k]}</span></figcaption>
+  <div class="sc-phone"><iframe src="{k}/inicio-en.html?v={V}" title="{SC_NAME[k]}" loading="eager"></iframe></div>
 </figure>""" for k, v in VARIANTS.items())
-    links = "".join(f'<a class="sc-btn" href="{k}/inicio.html?v={V}"><b>{v["name"]}</b><span>{SC_DESC[k]}</span></a>' for k, v in VARIANTS.items())
+    links = "".join(f'<a class="sc-btn" href="{k}/inicio-en.html?v={V}"><b>{SC_NAME[k]}</b><span>{SC_DESC[k]}</span></a>' for k, v in VARIANTS.items())
     return f"""<!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swimbait Republic — Tienda móvil</title>
+<title>Swimbait Republic — Mobile shop</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f2f2f4">
 <link rel="icon" type="image/png" href="img/brand/favicon.png">
@@ -231,7 +232,7 @@ def showcase():
 <body>
 <header class="sc-head">
   <img src="img/brand/logo-dark.png" alt="Swimbait Republic" width="140" height="35">
-  <p>Tienda móvil · 3 propuestas</p>
+  <p>Mobile shop · 3 proposals</p>
 </header>
 <main class="sc-phones">{cols}</main>
 <nav class="sc-links">{links}</nav>
