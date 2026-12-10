@@ -1,0 +1,40 @@
+/* Page de présentation (série premium) : 3 iPhones côte à côte sur ordinateur, 3 boutons sur téléphone. */
+:root { --olive: #3e4939; --khaki: #c8c8b1; --red: #c10e2f; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; color: #111210; font: 400 15px/1.5 "Inter", system-ui, sans-serif;
+  background: linear-gradient(180deg, #f5f5f7, #e8e8ec); }
+.sc-head { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 16px 10px; text-align: center; }
+.sc-head img { width: 150px; height: auto; }
+.sc-head p { margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #8a8b87; }
+
+.sc-phones { display: flex; justify-content: center; gap: 36px; padding: 16px 16px 30px; }
+.sc-col { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sc-col figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sc-col figcaption b { font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: #111210; font-size: 19px; }
+.sc-col figcaption b::after { content: none; }
+.sc-col figcaption span { font-size: 13px; color: #8a8b87; }
+.sc-phone { width: 414px; height: 868px; overflow: hidden; border: 12px solid #0b0c0b; border-radius: 62px; background: #000;
+  box-shadow: 0 0 0 2px #3a3b39, 0 30px 70px rgba(0, 0, 0, .22); }
+.sc-phone iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 50px; background: #1b201a; }
+
+/* ajuste la taille des téléphones à la hauteur de l'écran */
+/* (transform plutôt que zoom : Safari applique le zoom deux fois au contenu d'une iframe) */
+.sc-col { --s: 1; }
+.sc-phone { transform: scale(var(--s)); transform-origin: top center; margin-bottom: calc(868px * (var(--s) - 1)); }
+/* 3 téléphones : on réduit selon la hauteur ET la largeur de l'écran (largeur de colonne = 414 × échelle) */
+.sc-col { width: calc(414px * var(--s)); }
+@media (max-height: 1080px), (max-width: 1500px) { .sc-col { --s: .86; } }
+@media (max-height: 940px), (max-width: 1340px) { .sc-col { --s: .76; } }
+@media (max-height: 820px), (max-width: 1220px) { .sc-col { --s: .66; } }
+
+/* sur téléphone : pas de cadre, 2 gros boutons */
+.sc-links { display: none; }
+@media (max-width: 1060px) {
+  .sc-phones { display: none; }
+  .sc-links { display: grid; gap: 14px; padding: 24px 16px 40px; max-width: 480px; margin: 0 auto; }
+  .sc-btn { display: flex; flex-direction: column; gap: 4px; padding: 22px 20px; border-radius: 16px; background: #fff; color: #111210; text-decoration: none;
+    box-shadow: inset 0 0 0 1px #dcdcd8; }
+  .sc-btn b { font-size: 16px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+  .sc-btn span { font-size: 14px; color: #8a8b87; }
+}

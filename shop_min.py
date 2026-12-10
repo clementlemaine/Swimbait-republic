@@ -235,9 +235,9 @@ def main():
                     f.write(txt)
                 n += 1
     S.CUR["lang"] = "es"
-    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "prototipos-minimal.html"), "w", encoding="utf-8") as f:  # index.html = série premium (shop_premium.py)
         f.write(showcase())
-    print(n, "pages (3 propositions minimal × ES / EN / FR) + index.html")
+    print(n, "pages (3 propositions minimal × ES / EN / FR) + prototipos-minimal.html")
 
 
 if __name__ == "__main__":
